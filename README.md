@@ -1,0 +1,2 @@
+# ComicScan
+Comic scanner 
