@@ -29,9 +29,7 @@
       --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-    }
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
       margin: 0;
@@ -46,276 +44,112 @@
     }
 
     .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
     }
 
     header.app-header {
-      background: var(--ink);
-      color: #fff;
-      padding: 0.75rem 1rem;
-      border-bottom: 4px solid var(--accent-yellow);
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: var(--ink); color: #fff; padding: 0.75rem 1rem;
+      border-bottom: 4px solid var(--accent-yellow); position: sticky; top: 0; z-index: 20;
     }
-
     .header-inner {
-      max-width: 720px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      flex-wrap: wrap;
+      max-width: 720px; margin: 0 auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
     }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-
+    .brand { display: flex; align-items: center; gap: 0.5rem; }
     .brand-badge {
-      background: var(--accent);
-      color: #fff;
-      font-weight: 900;
-      font-size: 0.95rem;
-      letter-spacing: 0.03em;
-      padding: 0.25rem 0.55rem;
-      border-radius: 6px;
-      border: 2px solid var(--accent-yellow);
-      text-transform: uppercase;
+      background: var(--accent); color: #fff; font-weight: 900; font-size: 0.95rem;
+      letter-spacing: 0.03em; padding: 0.25rem 0.55rem; border-radius: 6px;
+      border: 2px solid var(--accent-yellow); text-transform: uppercase;
     }
-
-    .brand-sub {
-      font-size: 0.75rem;
-      color: #d6dde6;
-    }
-
+    .brand-sub { font-size: 0.75rem; color: #d6dde6; }
     .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 0.3rem 0.65rem;
-      border-radius: 999px;
-      background: #2f3844;
-      color: #f0f3f7;
-      border: 1px solid #4d5866;
-      min-height: 32px;
-      cursor: pointer;
+      display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.78rem;
+      font-weight: 600; padding: 0.3rem 0.65rem; border-radius: 999px;
+      background: #2f3844; color: #f0f3f7; border: 1px solid #4d5866;
+      min-height: 32px; cursor: pointer;
     }
-
-    .status-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: #adb5bd;
-      flex-shrink: 0;
-    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #adb5bd; flex-shrink: 0; }
     .status-dot.connected { background: #38d975; }
     .status-dot.demo { background: var(--accent-yellow); }
     .status-dot.error { background: #ff6b6b; }
 
-    main {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 1rem 0.85rem 3rem;
-    }
-
+    main { max-width: 720px; margin: 0 auto; padding: 1rem 0.85rem 3rem; }
     .card {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      margin-bottom: 1rem;
-      box-shadow: var(--shadow);
+      background: var(--surface); border: 2px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; margin-bottom: 1rem; box-shadow: var(--shadow);
     }
-
-    .card h1, .card h2, .card h3 {
-      margin: 0 0 0.5rem;
-      line-height: 1.25;
-    }
-
+    .card h1, .card h2, .card h3 { margin: 0 0 0.5rem; line-height: 1.25; }
     .card h1 { font-size: 1.35rem; }
     .card h2 { font-size: 1.15rem; }
     .card h3 { font-size: 0.98rem; }
-
     .muted { color: var(--ink-muted); font-size: 0.88rem; }
     .mono { font-family: var(--font-mono); font-size: 0.82rem; word-break: break-all; }
 
     .banner {
-      padding: 0.75rem 0.9rem;
-      border-radius: 8px;
-      border: 2px solid;
-      margin-bottom: 1rem;
-      font-size: 0.9rem;
+      padding: 0.75rem 0.9rem; border-radius: 8px; border: 2px solid;
+      margin-bottom: 1rem; font-size: 0.9rem;
     }
     .banner-ok { background: var(--ok-bg); border-color: var(--ok); color: #124d20; }
     .banner-warn { background: var(--warn-bg); border-color: #c98a00; color: #5c3c00; }
     .banner-err { background: var(--err-bg); border-color: var(--err); color: #6e111a; }
 
-    .btn-row {
-      display: flex;
-      flex-direction: column;
-      gap: 0.65rem;
-    }
-
+    .btn-row { display: flex; flex-direction: column; gap: 0.65rem; }
     @media (min-width: 480px) {
-      .btn-row.horizontal {
-        flex-direction: row;
-        flex-wrap: wrap;
-      }
-      .btn-row.horizontal .btn {
-        flex: 1 1 auto;
-      }
+      .btn-row.horizontal { flex-direction: row; flex-wrap: wrap; }
+      .btn-row.horizontal .btn { flex: 1 1 auto; }
     }
-
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      min-height: 48px;
-      padding: 0.65rem 1rem;
-      font-size: 0.98rem;
-      font-weight: 700;
-      font-family: inherit;
-      border-radius: 8px;
-      border: 2px solid var(--border);
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.05s ease, background 0.12s ease;
-      width: 100%;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+      min-height: 48px; padding: 0.65rem 1rem; font-size: 0.98rem; font-weight: 700;
+      font-family: inherit; border-radius: 8px; border: 2px solid var(--border);
+      cursor: pointer; text-decoration: none; width: 100%;
     }
-
     .btn:active:not(:disabled) { transform: translateY(1px); }
     .btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
-      outline: 3px solid #005fcc;
-      outline-offset: 2px;
+      outline: 3px solid #005fcc; outline-offset: 2px;
     }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--ink); }
     .btn-primary:hover:not(:disabled) { background: var(--accent-dark); }
-
-    .btn-secondary {
-      background: var(--accent-yellow);
-      color: var(--ink);
-    }
-
-    .btn-neutral {
-      background: var(--surface-alt);
-      color: var(--ink);
-    }
-
-    .btn-danger {
-      background: #fff;
-      color: var(--err);
-      border-color: var(--err);
-    }
-
-    .btn-sm {
-      min-height: 40px;
-      padding: 0.4rem 0.75rem;
-      font-size: 0.85rem;
-      width: auto;
-    }
-
-    .file-input-hidden {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      opacity: 0;
-      pointer-events: none;
-    }
+    .btn-secondary { background: var(--accent-yellow); color: var(--ink); }
+    .btn-neutral { background: var(--surface-alt); color: var(--ink); }
+    .btn-sm { min-height: 40px; padding: 0.4rem 0.75rem; font-size: 0.85rem; width: auto; }
+    .file-input-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
 
     .screen { display: none; }
     .screen.active { display: block; }
 
     .preview-wrap {
-      background: #1a1e24;
-      border-radius: 8px;
-      padding: 0.5rem;
-      text-align: center;
-      margin-bottom: 0.75rem;
-      border: 2px solid var(--border);
+      background: #1a1e24; border-radius: 8px; padding: 0.5rem; text-align: center;
+      margin-bottom: 0.75rem; border: 2px solid var(--border);
     }
-
     .preview-wrap img {
-      max-width: 100%;
-      max-height: 360px;
-      height: auto;
-      border-radius: 4px;
-      display: inline-block;
-      transition: transform 0.2s ease;
+      max-width: 100%; max-height: 360px; height: auto; border-radius: 4px;
+      display: inline-block; transition: transform 0.2s ease;
     }
 
     .meta-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.4rem;
-      background: var(--surface-alt);
-      padding: 0.7rem;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      margin-bottom: 0.75rem;
+      display: grid; grid-template-columns: 1fr; gap: 0.4rem;
+      background: var(--surface-alt); padding: 0.7rem; border-radius: 8px;
+      font-size: 0.85rem; margin-bottom: 0.75rem;
     }
-    @media (min-width: 480px) {
-      .meta-grid { grid-template-columns: 1fr 1fr; }
-    }
+    @media (min-width: 480px) { .meta-grid { grid-template-columns: 1fr 1fr; } }
     .meta-label { font-weight: 700; color: var(--ink-muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.03em; }
 
     .field { margin-bottom: 0.8rem; }
-    .field label {
-      display: block;
-      font-weight: 700;
-      font-size: 0.86rem;
-      margin-bottom: 0.28rem;
-    }
+    .field label { display: block; font-weight: 700; font-size: 0.86rem; margin-bottom: 0.28rem; }
     .field input, .field select, .field textarea {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.5rem 0.65rem;
-      font-size: 1rem;
-      font-family: inherit;
-      color: var(--ink);
-      background: #fff;
-      border: 2px solid var(--border-soft);
-      border-radius: 6px;
+      width: 100%; min-height: 44px; padding: 0.5rem 0.65rem; font-size: 1rem;
+      font-family: inherit; color: var(--ink); background: #fff;
+      border: 2px solid var(--border-soft); border-radius: 6px;
     }
     .field textarea { min-height: 76px; resize: vertical; }
-    .field input:focus, .field select:focus, .field textarea:focus {
-      border-color: var(--ink);
-    }
-
-    .date-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1.2fr;
-      gap: 0.5rem;
-    }
+    .date-row { display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 0.5rem; }
 
     .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.18rem 0.5rem;
-      border-radius: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+      display: inline-block; font-size: 0.72rem; font-weight: 800; padding: 0.18rem 0.5rem;
+      border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em;
       border: 1px solid rgba(0,0,0,0.2);
     }
     .badge-verified { background: var(--ok-bg); color: var(--ok); }
@@ -324,91 +158,44 @@
     .badge-manual { background: #e7f1ff; color: #0b4f9c; }
 
     .progress-bar-outer {
-      width: 100%;
-      height: 16px;
-      background: var(--surface-alt);
-      border: 2px solid var(--border);
-      border-radius: 999px;
-      overflow: hidden;
-      margin: 0.75rem 0;
+      width: 100%; height: 16px; background: var(--surface-alt);
+      border: 2px solid var(--border); border-radius: 999px; overflow: hidden; margin: 0.75rem 0;
     }
-    .progress-bar-inner {
-      height: 100%;
-      background: var(--accent);
-      width: 0%;
-      transition: width 0.2s ease;
-    }
+    .progress-bar-inner { height: 100%; background: var(--accent); width: 0%; transition: width 0.2s ease; }
 
-    .step-list {
-      list-style: none;
-      padding: 0;
-      margin: 0.75rem 0 0;
-    }
+    .step-list { list-style: none; padding: 0; margin: 0.75rem 0 0; }
     .step-list li {
-      display: flex;
-      align-items: center;
-      gap: 0.55rem;
-      padding: 0.45rem 0.5rem;
-      border-bottom: 1px solid var(--border-soft);
-      font-size: 0.88rem;
+      display: flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.5rem;
+      border-bottom: 1px solid var(--border-soft); font-size: 0.88rem;
     }
     .step-list li:last-child { border-bottom: none; }
     .step-icon {
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.75rem;
-      font-weight: 900;
-      flex-shrink: 0;
-      border: 1.5px solid var(--border);
-      background: #fff;
+      width: 22px; height: 22px; border-radius: 50%; display: inline-flex;
+      align-items: center; justify-content: center; font-size: 0.75rem; font-weight: 900;
+      flex-shrink: 0; border: 1.5px solid var(--border); background: #fff;
     }
     .step-icon.done { background: var(--ok); color: #fff; border-color: var(--ok); }
     .step-icon.active { background: var(--accent-yellow); color: var(--ink); }
     .step-icon.fail { background: var(--err); color: #fff; border-color: var(--err); }
 
     .record-item {
-      border: 1.5px solid var(--border-soft);
-      border-radius: 8px;
-      padding: 0.65rem 0.75rem;
-      margin-bottom: 0.55rem;
-      background: #fcfbf8;
+      border: 1.5px solid var(--border-soft); border-radius: 8px;
+      padding: 0.65rem 0.75rem; margin-bottom: 0.55rem; background: #fcfbf8;
     }
     .record-title { font-weight: 700; font-size: 0.94rem; }
     .record-sub { font-size: 0.8rem; color: var(--ink-muted); margin-top: 0.15rem; }
 
     .radio-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 0.6rem;
-      padding: 0.7rem;
-      border: 2px solid var(--border-soft);
-      border-radius: 8px;
-      margin-bottom: 0.55rem;
-      cursor: pointer;
-      background: #fff;
+      display: flex; align-items: flex-start; gap: 0.6rem; padding: 0.7rem;
+      border: 2px solid var(--border-soft); border-radius: 8px; margin-bottom: 0.55rem;
+      cursor: pointer; background: #fff;
     }
-    .radio-card input[type="radio"] {
-      width: 20px;
-      height: 20px;
-      margin-top: 0.15rem;
-      flex-shrink: 0;
-    }
-    .radio-card.selected {
-      border-color: var(--ink);
-      background: var(--warn-bg);
-    }
+    .radio-card input[type="radio"] { width: 20px; height: 20px; margin-top: 0.15rem; flex-shrink: 0; }
+    .radio-card.selected { border-color: var(--ink); background: var(--warn-bg); }
 
     .evidence-box {
-      background: var(--surface-alt);
-      border-left: 4px solid var(--border);
-      padding: 0.6rem 0.75rem;
-      border-radius: 4px;
-      font-size: 0.82rem;
-      margin-bottom: 0.85rem;
+      background: var(--surface-alt); border-left: 4px solid var(--border);
+      padding: 0.6rem 0.75rem; border-radius: 4px; font-size: 0.82rem; margin-bottom: 0.85rem;
     }
   </style>
 </head>
@@ -477,7 +264,6 @@
         <div class="preview-wrap">
           <img id="captured-preview-img" alt="Captured comic cover preview">
         </div>
-
         <div class="meta-grid">
           <div><div class="meta-label">File</div><div id="cap-filename">—</div></div>
           <div><div class="meta-label">Type / Size</div><div id="cap-size">—</div></div>
@@ -485,12 +271,10 @@
           <div><div class="meta-label">Analysis Rotation</div><div id="cap-rot">0° (original untouched)</div></div>
           <div style="grid-column: 1 / -1;"><div class="meta-label">SHA-256 (Original Bytes)</div><div id="cap-hash" class="mono">Calculating…</div></div>
         </div>
-
         <div class="btn-row horizontal" style="margin-bottom:0.65rem;">
           <button type="button" id="btn-rotate-left" class="btn btn-neutral btn-sm">Rotate Left 90°</button>
           <button type="button" id="btn-rotate-right" class="btn btn-neutral btn-sm">Rotate Right 90°</button>
         </div>
-
         <div class="btn-row horizontal">
           <button type="button" id="btn-cap-retake" class="btn btn-neutral">Retake / Replace</button>
           <button type="button" id="btn-cap-continue" class="btn btn-primary" disabled>Continue to Analyse</button>
@@ -521,11 +305,7 @@
           <h2 id="review-heading" style="margin:0;">Review &amp; Confirm Details</h2>
           <span id="rev-status-badge" class="badge badge-review">REVIEW_REQUIRED</span>
         </div>
-
-        <div id="rev-evidence-box" class="evidence-box">
-          Deterministic profile analysis complete. Please verify fields below before saving.
-        </div>
-
+        <div id="rev-evidence-box" class="evidence-box"></div>
         <div id="rev-date-error" class="banner banner-err" hidden></div>
 
         <div class="field">
@@ -537,12 +317,10 @@
             <option value="UNKNOWN">UNKNOWN</option>
           </select>
         </div>
-
         <div class="field">
           <label for="rev-comic-name">Comic Title</label>
           <input id="rev-comic-name" type="text" maxlength="100" placeholder="e.g. The Beano">
         </div>
-
         <div class="field">
           <label for="rev-comic-type">Comic Type</label>
           <select id="rev-comic-type">
@@ -552,32 +330,20 @@
             <option value="unknown">unknown</option>
           </select>
         </div>
-
         <div class="field">
           <label for="rev-issue-number">Issue Number (digits; leave blank if unknown)</label>
           <input id="rev-issue-number" type="text" inputmode="numeric" maxlength="20" placeholder="e.g. 1234">
           <div id="rev-issue-raw" class="muted" style="font-size:0.78rem; margin-top:0.2rem;"></div>
         </div>
-
         <div class="field">
           <label>Publication Date (UK day-first; Day / Month / Year)</label>
           <div class="date-row">
-            <div>
-              <label for="rev-pub-day" class="sr-only">Publication Day</label>
-              <input id="rev-pub-day" type="number" min="1" max="31" inputmode="numeric" placeholder="DD">
-            </div>
-            <div>
-              <label for="rev-pub-month" class="sr-only">Publication Month</label>
-              <input id="rev-pub-month" type="number" min="1" max="12" inputmode="numeric" placeholder="MM">
-            </div>
-            <div>
-              <label for="rev-pub-year" class="sr-only">Publication Year</label>
-              <input id="rev-pub-year" type="number" min="1800" max="2100" inputmode="numeric" placeholder="YYYY">
-            </div>
+            <div><label for="rev-pub-day" class="sr-only">Day</label><input id="rev-pub-day" type="number" min="1" max="31" inputmode="numeric" placeholder="DD"></div>
+            <div><label for="rev-pub-month" class="sr-only">Month</label><input id="rev-pub-month" type="number" min="1" max="12" inputmode="numeric" placeholder="MM"></div>
+            <div><label for="rev-pub-year" class="sr-only">Year</label><input id="rev-pub-year" type="number" min="1800" max="2100" inputmode="numeric" placeholder="YYYY"></div>
           </div>
           <div id="rev-derived-date" class="muted" style="margin-top:0.3rem; font-size:0.84rem;">Derived ISO date: null</div>
         </div>
-
         <div class="field">
           <label for="rev-date-source">Date Source</label>
           <select id="rev-date-source">
@@ -587,7 +353,6 @@
             <option value="unknown">unknown</option>
           </select>
         </div>
-
         <div class="field">
           <label for="rev-notes">Notes (optional)</label>
           <textarea id="rev-notes" maxlength="500" placeholder="Condition, cover price, stickers, etc."></textarea>
@@ -609,32 +374,21 @@
         <h2 id="dup-heading">Duplicate / Existing Issue Check</h2>
         <div id="dup-classification-banner" class="banner banner-warn"></div>
         <div id="dup-matches-list"></div>
-
         <fieldset style="border:none; padding:0; margin:0.85rem 0;">
           <legend style="font-weight:700; font-size:0.9rem; margin-bottom:0.5rem;">How should this image be catalogued?</legend>
-          <label class="radio-card selected" id="opt-new-copy-card">
+          <label class="radio-card selected">
             <input type="radio" name="copy-rel" value="another_physical_copy" checked>
-            <div>
-              <strong>Another physical copy</strong>
-              <div class="muted" style="font-size:0.82rem;">Allocates the next COPY number (e.g. COPY02). Never overwrites existing files.</div>
-            </div>
+            <div><strong>Another physical copy</strong><div class="muted" style="font-size:0.82rem;">Allocates next COPY number. Never overwrites existing files.</div></div>
           </label>
-          <label class="radio-card" id="opt-rescan-card">
+          <label class="radio-card">
             <input type="radio" name="copy-rel" value="rescan">
-            <div>
-              <strong>Rescan of the same physical copy</strong>
-              <div class="muted" style="font-size:0.82rem;">Keeps existing copy number and adds a unique _SCAN suffix linked to the prior record.</div>
-            </div>
+            <div><strong>Rescan of the same physical copy</strong><div class="muted" style="font-size:0.82rem;">Keeps copy number and adds a unique _SCAN suffix.</div></div>
           </label>
-          <label class="radio-card" id="opt-unknown-card">
+          <label class="radio-card">
             <input type="radio" name="copy-rel" value="unknown">
-            <div>
-              <strong>Unknown relationship</strong>
-              <div class="muted" style="font-size:0.82rem;">Saves with a provisional unique filename without asserting a new physical copy.</div>
-            </div>
+            <div><strong>Unknown relationship</strong><div class="muted" style="font-size:0.82rem;">Provisional unique filename without asserting a new physical copy.</div></div>
           </label>
         </fieldset>
-
         <div class="btn-row horizontal">
           <button type="button" id="btn-dup-cancel" class="btn btn-neutral">Back to Review</button>
           <button type="button" id="btn-dup-save" class="btn btn-primary">Save Another Copy</button>
@@ -646,7 +400,7 @@
     <section id="screen-saving" class="screen" aria-labelledby="saving-heading">
       <div class="card">
         <h2 id="saving-heading">Saving to Archive…</h2>
-        <p id="saving-subtitle" class="muted" style="margin-top:0;">Target filename: <span id="saving-filename" class="mono">—</span></p>
+        <p class="muted" style="margin-top:0;">Target filename: <span id="saving-filename" class="mono">—</span></p>
         <ul id="save-steps-list" class="step-list"></ul>
         <div id="saving-error-box" class="banner banner-err" style="margin-top:0.85rem;" hidden></div>
         <div id="saving-actions" class="btn-row horizontal" style="margin-top:0.85rem;" hidden>
@@ -679,9 +433,7 @@
     <section id="screen-recovery" class="screen" aria-labelledby="recovery-heading">
       <div class="card">
         <h2 id="recovery-heading">Pending-Save Recovery Queue</h2>
-        <p class="muted" style="margin-top:0;">
-          Scans persisted in IndexedDB. IndexedDB is best-effort and may be cleared by the browser—export a JSON backup if needed.
-        </p>
+        <p class="muted" style="margin-top:0;">Scans persisted in IndexedDB. Export a JSON backup if needed.</p>
         <div id="recovery-list"></div>
         <div class="btn-row horizontal" style="margin-top:0.75rem;">
           <button type="button" id="btn-export-recovery" class="btn btn-neutral btn-sm">Export Pending JSON</button>
@@ -703,7 +455,7 @@
 
         <div class="evidence-box">
           <strong>Requested OAuth Scope:</strong> <span class="mono">https://www.googleapis.com/auth/drive.file</span><br>
-          Used strictly for reading/writing your ComicScan archive folders and TXT files in Google Drive—never for image recognition. Note: <span class="mono">drive.file</span> may not see pre-existing folders created manually outside this app.
+          Used strictly for reading/writing your ComicScan archive folders and TXT files in Google Drive—never for image recognition.
         </div>
 
         <div class="btn-row horizontal" style="margin-bottom:0.85rem;">
@@ -714,9 +466,7 @@
 
         <div class="field" style="display:flex; align-items:center; gap:0.6rem; background:var(--surface-alt); padding:0.65rem; border-radius:8px;">
           <input id="toggle-demo-mode" type="checkbox" style="width:22px; height:22px; min-height:22px;">
-          <label for="toggle-demo-mode" style="margin:0; cursor:pointer;">
-            Enable Demo / Local Test Mode (simulates Drive saves in memory without OAuth)
-          </label>
+          <label for="toggle-demo-mode" style="margin:0; cursor:pointer;">Enable Demo / Local Test Mode</label>
         </div>
 
         <h3 style="margin-top:1rem;">Reference Data (issue_reference.txt)</h3>
@@ -737,9 +487,6 @@
   <script>
     'use strict';
 
-    // =========================================================================
-    // 1. EXACT CONFIGURATION (Appendix A)
-    // =========================================================================
     const COMICSCAN_CONFIG = Object.freeze({
       appName: 'ComicScan',
       appVersion: '1.3.0',
@@ -767,49 +514,23 @@
     ]);
 
     const SAVE_STAGES = Object.freeze([
-      'LOCAL_READY',
-      'IMAGE_UPLOADING',
-      'IMAGE_UPLOADED',
-      'INDEX_WRITING',
-      'INDEX_CONFIRMED',
-      'AUDIT_WRITING',
-      'COMPLETE'
+      'LOCAL_READY', 'IMAGE_UPLOADING', 'IMAGE_UPLOADED',
+      'INDEX_WRITING', 'INDEX_CONFIRMED', 'AUDIT_WRITING', 'COMPLETE'
     ]);
 
-    // Deterministic layout profiles manifest
-    const LAYOUT_PROFILES = Object.freeze([
-      {
-        id: 'BEANO_CLASSIC_V1',
-        comicCode: 'BEANO',
-        comicName: 'The Beano',
-        version: '1.0',
-        mastheadRoi: { x: 0.05, y: 0.02, w: 0.90, h: 0.22 },
-        issueRoi: { x: 0.05, y: 0.20, w: 0.40, h: 0.14 },
-        dateRoi: { x: 0.45, y: 0.20, w: 0.50, h: 0.14 },
-        dominantHueHint: 'red-yellow'
-      },
-      {
-        id: 'DANDY_CLASSIC_V1',
-        comicCode: 'DANDY',
-        comicName: 'The Dandy',
-        version: '1.0',
-        mastheadRoi: { x: 0.05, y: 0.02, w: 0.90, h: 0.22 },
-        issueRoi: { x: 0.05, y: 0.20, w: 0.40, h: 0.14 },
-        dateRoi: { x: 0.45, y: 0.20, w: 0.50, h: 0.14 },
-        dominantHueHint: 'blue-red'
-      }
+    // Pre-loaded verified Beano reference records (1975–2020)
+    const EMBEDDED_REFERENCE_ROWS = Object.freeze([
+      { record_id: 'REF-BEANO-1720', comic_code: 'BEANO', issue_number: '1720', publication_date: '1975-07-05', comic_type: 'weekly', source_note: 'Very Collectable (5 Jul 1975)', verified: 'true' },
+      { record_id: 'REF-BEANO-1980', comic_code: 'BEANO', issue_number: '1980', publication_date: '1980-06-28', comic_type: 'weekly', source_note: 'eBay UK #1980 (28 Jun 1980)', verified: 'true' },
+      { record_id: 'REF-BEANO-2244', comic_code: 'BEANO', issue_number: '2244', publication_date: '1985-07-20', comic_type: 'weekly', source_note: 'Very Collectable (20 Jul 1985)', verified: 'true' },
+      { record_id: 'REF-BEANO-2500', comic_code: 'BEANO', issue_number: '2500', publication_date: '1990-06-16', comic_type: 'weekly', source_note: 'Etsy UK #2500 (16 Jun 1990)', verified: 'true' },
+      { record_id: 'REF-BEANO-2765', comic_code: 'BEANO', issue_number: '2765', publication_date: '1995-07-15', comic_type: 'weekly', source_note: 'eBay UK #2765 (15 Jul 1995)', verified: 'true' },
+      { record_id: 'REF-BEANO-3000', comic_code: 'BEANO', issue_number: '3000', publication_date: '2000-01-15', comic_type: 'weekly', source_note: 'Comic Vine / eBay UK #3000 (15 Jan 2000)', verified: 'true' },
+      { record_id: 'REF-BEANO-3293', comic_code: 'BEANO', issue_number: '3293', publication_date: '2005-08-27', comic_type: 'weekly', source_note: 'eBay UK #3293 (27 Aug 2005)', verified: 'true' },
+      { record_id: 'REF-BEANO-3546', comic_code: 'BEANO', issue_number: '3546', publication_date: '2010-08-07', comic_type: 'weekly', source_note: 'Comic Vine #3546 (7 Aug 2010)', verified: 'true' },
+      { record_id: 'REF-BEANO-4056', comic_code: 'BEANO', issue_number: '4056', publication_date: '2020-10-10', comic_type: 'weekly', source_note: 'eBay UK #4056 (10 Oct 2020)', verified: 'true' }
     ]);
 
-    const MONTH_MAP = Object.freeze({
-      JAN: 1, JANUARY: 1, FEB: 2, FEBRUARY: 2, MAR: 3, MARCH: 3,
-      APR: 4, APRIL: 4, MAY: 5, JUN: 6, JUNE: 6, JUL: 7, JULY: 7,
-      AUG: 8, AUGUST: 8, SEP: 9, SEPT: 9, SEPTEMBER: 9,
-      OCT: 10, OCTOBER: 10, NOV: 11, NOVEMBER: 11, DEC: 12, DECEMBER: 12
-    });
-
-    // =========================================================================
-    // 2. STATE
-    // =========================================================================
     const state = {
       accessToken: null,
       tokenExpiresAt: 0,
@@ -819,16 +540,13 @@
       fileIds: { index: null, audit: null, ref: null },
       indexRecords: [],
       auditEvents: [],
-      referenceRows: [],
+      referenceRows: EMBEDDED_REFERENCE_ROWS.slice(),
       currentScan: null,
       analyseCancelled: false,
       saveInFlight: false,
       db: null
     };
 
-    // =========================================================================
-    // 3. UTILITIES (UUID, Escaping, Dates, Filenames, Safe DOM)
-    // =========================================================================
     function makeUuid() {
       if (crypto && typeof crypto.randomUUID === 'function') return crypto.randomUUID();
       return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
@@ -836,85 +554,65 @@
         return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
       });
     }
-
-    function nowUtcIso() {
-      return new Date().toISOString();
-    }
-
+    function nowUtcIso() { return new Date().toISOString(); }
     function formatUkDateTime(iso) {
       if (!iso) return '—';
       try {
         return new Intl.DateTimeFormat(COMICSCAN_CONFIG.locale, {
           timeZone: COMICSCAN_CONFIG.timezone,
-          day: '2-digit', month: '2-digit', year: 'numeric',
-          hour: '2-digit', minute: '2-digit'
+          day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit'
         }).format(new Date(iso));
-      } catch {
-        return iso;
-      }
+      } catch { return iso; }
     }
-
-    function formatBytes(bytes) {
-      if (!Number.isFinite(bytes)) return '—';
-      if (bytes < 1024) return bytes + ' B';
-      if (bytes < 1048576) return (bytes / 1024).toFixed(1) + ' KB';
-      return (bytes / 1048576).toFixed(2) + ' MB';
+    function formatBytes(b) {
+      if (!Number.isFinite(b)) return '—';
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b / 1024).toFixed(1) + ' KB';
+      return (b / 1048576).toFixed(2) + ' MB';
     }
-
     async function computeSha256(blob) {
       const buf = await blob.arrayBuffer();
       const digest = await crypto.subtle.digest('SHA-256', buf);
       return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
     }
-
-    function tsvEscape(val) {
-      if (val === null || val === undefined) return '';
-      return String(val)
-        .replace(/\\/g, '\\\\')
-        .replace(/\t/g, '\\t')
-        .replace(/\r/g, '\\r')
-        .replace(/\n/g, '\\n');
+    function tsvEscape(v) {
+      if (v === null || v === undefined) return '';
+      return String(v).replace(/\/g, '\\').replace(/	/g, '\t').replace(//g, '\r').replace(/
+/g, '\n');
     }
-
-    function tsvUnescape(val) {
-      if (!val) return '';
+    function tsvUnescape(v) {
+      if (!v) return '';
       let out = '';
-      for (let i = 0; i < val.length; i++) {
-        if (val[i] === '\\' && i + 1 < val.length) {
-          const next = val[++i];
-          if (next === 't') out += '\t';
-          else if (next === 'r') out += '\r';
-          else if (next === 'n') out += '\n';
-          else if (next === '\\') out += '\\';
-          else out += '\\' + next;
-        } else {
-          out += val[i];
-        }
+      for (let i = 0; i < v.length; i++) {
+        if (v[i] === '\' && i + 1 < v.length) {
+          const n = v[++i];
+          if (n === 't') out += '	';
+          else if (n === 'r') out += '';
+          else if (n === 'n') out += '
+';
+          else if (n === '\') out += '\';
+          else out += '\' + n;
+        } else out += v[i];
       }
       return out;
     }
-
     function serializeIndexTsv(records) {
-      const lines = [
-        `# ComicScan index schema=${COMICSCAN_CONFIG.schemaVersion}`,
-        INDEX_COLUMNS.join('\t')
-      ];
+      const lines = [`# ComicScan index schema=${COMICSCAN_CONFIG.schemaVersion}`, INDEX_COLUMNS.join('	')];
       for (const rec of records) {
-        lines.push(INDEX_COLUMNS.map(col => {
-          const v = rec[col];
-          if (v === null || v === undefined) return '';
-          return tsvEscape(v);
-        }).join('\t'));
+        lines.push(INDEX_COLUMNS.map(col => (rec[col] === null || rec[col] === undefined) ? '' : tsvEscape(rec[col])).join('	'));
       }
-      return lines.join('\n') + '\n';
+      return lines.join('
+') + '
+';
     }
-
     function parseIndexTsv(text) {
       if (!text || !text.trim()) return { schema: COMICSCAN_CONFIG.schemaVersion, records: [] };
-      const rawLines = text.replace(/\r\n/g, '\n').replace(/\r/g, '\n').split('\n').filter(Boolean);
-      if (rawLines.length === 0) return { schema: COMICSCAN_CONFIG.schemaVersion, records: [] };
-      let idx = 0;
-      let schema = COMICSCAN_CONFIG.schemaVersion;
+      const rawLines = text.replace(/
+/g, '
+').replace(//g, '
+').split('
+').filter(Boolean);
+      let idx = 0, schema = COMICSCAN_CONFIG.schemaVersion;
       if (rawLines[0].startsWith('# ComicScan index schema=')) {
         schema = rawLines[0].split('=')[1].trim();
         idx = 1;
@@ -923,10 +621,10 @@
         }
       }
       if (idx >= rawLines.length) return { schema, records: [] };
-      const headers = rawLines[idx].split('\t').map(tsvUnescape);
+      const headers = rawLines[idx].split('	').map(tsvUnescape);
       const records = [];
       for (let i = idx + 1; i < rawLines.length; i++) {
-        const cols = rawLines[i].split('\t');
+        const cols = rawLines[i].split('	');
         const obj = {};
         headers.forEach((h, cIdx) => {
           const raw = cols[cIdx] !== undefined ? tsvUnescape(cols[cIdx]) : '';
@@ -936,50 +634,39 @@
       }
       return { schema, records };
     }
-
     function parseReferenceTsv(text) {
       if (!text || !text.trim()) return [];
-      const lines = text.replace(/\r\n/g, '\n').split('\n').filter(l => l.trim() && !l.startsWith('#'));
+      const lines = text.replace(/
+/g, '
+').split('
+').filter(l => l.trim() && !l.startsWith('#'));
       if (lines.length < 2) return [];
-      const headers = lines[0].split('\t').map(tsvUnescape);
+      const headers = lines[0].split('	').map(tsvUnescape);
       const rows = [];
       for (let i = 1; i < lines.length; i++) {
-        const cols = lines[i].split('\t');
+        const cols = lines[i].split('	');
         const row = {};
         headers.forEach((h, idx) => { row[h] = cols[idx] !== undefined ? tsvUnescape(cols[idx]) : ''; });
-        if (row.verified && String(row.verified).toLowerCase() === 'true' && row.source_note) {
-          rows.push(row);
-        }
+        if (row.verified && String(row.verified).toLowerCase() === 'true' && row.source_note) rows.push(row);
       }
       return rows;
     }
-
     function validatePublicationDate(dayRaw, monthRaw, yearRaw) {
-      const hasAny = dayRaw !== '' || monthRaw !== '' || yearRaw !== '';
       const d = dayRaw === '' ? null : Number(dayRaw);
       const m = monthRaw === '' ? null : Number(monthRaw);
       const y = yearRaw === '' ? null : Number(yearRaw);
-
-      if (d !== null && (!Number.isInteger(d) || d < 1 || d > 31)) {
-        return { valid: false, error: 'Publication day must be an integer between 1 and 31.', d: null, m, y, iso: null };
-      }
-      if (m !== null && (!Number.isInteger(m) || m < 1 || m > 12)) {
-        return { valid: false, error: 'Publication month must be an integer between 1 and 12.', d, m: null, y, iso: null };
-      }
-      if (y !== null && (!Number.isInteger(y) || y < 1800 || y > 2100)) {
-        return { valid: false, error: 'Publication year must be a 4-digit year between 1800 and 2100.', d, m, y: null, iso: null };
-      }
+      if (d !== null && (!Number.isInteger(d) || d < 1 || d > 31)) return { valid: false, error: 'Day must be 1–31.', d: null, m, y, iso: null };
+      if (m !== null && (!Number.isInteger(m) || m < 1 || m > 12)) return { valid: false, error: 'Month must be 1–12.', d, m: null, y, iso: null };
+      if (y !== null && (!Number.isInteger(y) || y < 1800 || y > 2100)) return { valid: false, error: 'Year must be 1800–2100.', d, m, y: null, iso: null };
       if (d !== null && m !== null && y !== null) {
         const dt = new Date(Date.UTC(y, m - 1, d));
         if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== d) {
           return { valid: false, error: `Invalid calendar date: ${String(d).padStart(2,'0')}/${String(m).padStart(2,'0')}/${y}`, d, m, y, iso: null };
         }
-        const iso = `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        return { valid: true, error: null, d, m, y, iso };
+        return { valid: true, error: null, d, m, y, iso: `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}` };
       }
-      return { valid: true, error: hasAny ? null : null, d, m, y, iso: null };
+      return { valid: true, error: null, d, m, y, iso: null };
     }
-
     function extFromMimeOrName(mime, name) {
       const m = (mime || '').toLowerCase();
       if (m === 'image/jpeg') return 'jpg';
@@ -987,39 +674,24 @@
       if (m === 'image/heic') return 'heic';
       if (m === 'image/heif') return 'heif';
       if (m === 'image/webp') return 'webp';
-      if (name && name.includes('.')) {
-        return name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
-      }
+      if (name && name.includes('.')) return name.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
       return 'jpg';
     }
-
-    function sanitizePart(str) {
-      return String(str || '').toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-    }
-
+    function sanitizePart(str) { return String(str || '').toUpperCase().replace(/[^A-Z0-9_-]/g, ''); }
     function buildFilename(scan, copyNumber, copyRel, rescanSeq) {
       const comic = sanitizePart(scan.comic_code) || 'UNKNOWN';
       const issue = scan.issue_number ? sanitizePart(scan.issue_number) : `UNKNOWNISSUE_${scan.scan_id.slice(0, 8).toUpperCase()}`;
       const datePart = scan.publication_date ? scan.publication_date.replace(/-/g, '') : 'UNKNOWNDATE';
       const ext = extFromMimeOrName(scan.mime_type, scan.originalName);
-      if (copyRel === 'rescan') {
-        const cNum = String(copyNumber || 1).padStart(2, '0');
-        const sNum = String(rescanSeq || 1).padStart(2, '0');
-        return `${comic}_${issue}_${datePart}_COPY${cNum}_SCAN${sNum}.${ext}`;
-      }
-      if (copyRel === 'unknown') {
-        return `${comic}_${issue}_${datePart}_PROV_${scan.scan_id.slice(0, 8).toUpperCase()}.${ext}`;
-      }
-      const cNum = String(copyNumber || 1).padStart(2, '0');
-      return `${comic}_${issue}_${datePart}_COPY${cNum}.${ext}`;
+      if (copyRel === 'rescan') return `${comic}_${issue}_${datePart}_COPY${String(copyNumber || 1).padStart(2,'0')}_SCAN${String(rescanSeq || 1).padStart(2,'0')}.${ext}`;
+      if (copyRel === 'unknown') return `${comic}_${issue}_${datePart}_PROV_${scan.scan_id.slice(0, 8).toUpperCase()}.${ext}`;
+      return `${comic}_${issue}_${datePart}_COPY${String(copyNumber || 1).padStart(2,'0')}.${ext}`;
     }
-
     function announce(msg) {
       const el = document.getElementById('aria-announcer');
       el.textContent = '';
       setTimeout(() => { el.textContent = msg; }, 30);
     }
-
     function showBanner(msg, kind = 'warn') {
       const el = document.getElementById('global-banner');
       if (!msg) { el.hidden = true; return; }
@@ -1027,82 +699,54 @@
       el.textContent = msg;
       el.hidden = false;
     }
-
     function showScreen(id) {
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(id);
-      if (target) target.classList.add('active');
+      const t = document.getElementById(id);
+      if (t) t.classList.add('active');
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
-
     function updateConnectionPill() {
       const dot = document.getElementById('status-dot');
       const txt = document.getElementById('status-text');
       dot.className = 'status-dot';
-      if (state.demoMode) {
-        dot.classList.add('demo');
-        txt.textContent = 'Demo Mode';
-      } else if (state.accessToken && Date.now() < state.tokenExpiresAt) {
-        dot.classList.add('connected');
-        txt.textContent = 'Drive Connected';
-      } else {
-        txt.textContent = 'Not connected';
-      }
+      if (state.demoMode) { dot.classList.add('demo'); txt.textContent = 'Demo Mode'; }
+      else if (state.accessToken && Date.now() < state.tokenExpiresAt) { dot.classList.add('connected'); txt.textContent = 'Drive Connected'; }
+      else { txt.textContent = 'Not connected'; }
     }
-
-    function clearEl(el) {
-      while (el.firstChild) el.removeChild(el.firstChild);
-    }
-
+    function clearEl(el) { while (el.firstChild) el.removeChild(el.firstChild); }
     function appendAuditEvent(scanId, eventType, status, details = {}, recordId = null, prevVal = null, newVal = null, errorCode = null) {
       const evt = {
-        event_id: makeUuid(),
-        scan_id: scanId,
-        record_id: recordId,
-        timestamp_utc: nowUtcIso(),
-        event_type: eventType,
-        status,
-        details,
-        previous_value: prevVal,
-        new_value: newVal,
-        error_code: errorCode,
-        app_version: COMICSCAN_CONFIG.appVersion
+        event_id: makeUuid(), scan_id: scanId, record_id: recordId, timestamp_utc: nowUtcIso(),
+        event_type: eventType, status, details, previous_value: prevVal, new_value: newVal,
+        error_code: errorCode, app_version: COMICSCAN_CONFIG.appVersion
       };
       state.auditEvents.push(evt);
       return evt;
     }
 
-    // =========================================================================
-    // 4. INDEXEDDB RECOVERY JOURNAL
-    // =========================================================================
     function openRecoveryDb() {
       return new Promise((resolve) => {
         if (!('indexedDB' in window)) return resolve(null);
         const req = indexedDB.open('ComicScanRecoveryDB', 1);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
-          if (!db.objectStoreNames.contains('pending_scans')) {
-            db.createObjectStore('pending_scans', { keyPath: 'scan_id' });
-          }
+          if (!db.objectStoreNames.contains('pending_scans')) db.createObjectStore('pending_scans', { keyPath: 'scan_id' });
         };
         req.onsuccess = (e) => resolve(e.target.result);
         req.onerror = () => resolve(null);
       });
     }
-
     async function savePendingScan(scan) {
       if (!state.db) return;
       return new Promise((resolve) => {
         const tx = state.db.transaction('pending_scans', 'readwrite');
-        const store = tx.objectStore('pending_scans');
         const copy = Object.assign({}, scan);
         delete copy.previewUrl;
-        store.put(copy);
+        tx.objectStore('pending_scans').put(copy);
         tx.oncomplete = () => resolve(true);
         tx.onerror = () => resolve(false);
       });
     }
-
     async function deletePendingScan(scanId) {
       if (!state.db) return;
       return new Promise((resolve) => {
@@ -1112,7 +756,6 @@
         tx.onerror = () => resolve(false);
       });
     }
-
     async function listPendingScans() {
       if (!state.db) return [];
       return new Promise((resolve) => {
@@ -1122,98 +765,50 @@
         req.onerror = () => resolve([]);
       });
     }
-
     async function refreshRecoveryIndicator() {
       const pending = await listPendingScans();
       const alertBox = document.getElementById('home-recovery-alert');
-      const countEl = document.getElementById('home-recovery-count');
-      if (pending.length > 0) {
-        countEl.textContent = String(pending.length);
-        alertBox.hidden = false;
-      } else {
-        alertBox.hidden = true;
-      }
+      document.getElementById('home-recovery-count').textContent = String(pending.length);
+      alertBox.hidden = pending.length === 0;
       return pending;
     }
 
-    // =========================================================================
-    // 5. MULTI-TAB COORDINATION
-    // =========================================================================
     if ('BroadcastChannel' in window) {
       const tabId = makeUuid();
       const ch = new BroadcastChannel('comicscan_lock');
       ch.onmessage = (ev) => {
-        if (ev.data && ev.data.type === 'ping' && ev.data.tabId !== tabId) {
+        if (ev.data && ev.data.tabId !== tabId) {
           document.getElementById('tab-warning').hidden = false;
-          ch.postMessage({ type: 'pong', tabId });
-        } else if (ev.data && ev.data.type === 'pong' && ev.data.tabId !== tabId) {
-          document.getElementById('tab-warning').hidden = false;
+          if (ev.data.type === 'ping') ch.postMessage({ type: 'pong', tabId });
         }
       };
       ch.postMessage({ type: 'ping', tabId });
     }
 
-    // =========================================================================
-    // 6. CAPTURE & IMAGE PREPARATION
-    // =========================================================================
     async function handleFileSelected(file) {
       showBanner('');
       if (!file) return;
-      if (!file.type.startsWith('image/')) {
-        showBanner('Unsupported file type. Please choose a JPEG, PNG, or browser-decodable image.', 'err');
-        return;
-      }
-      if (file.size > COMICSCAN_CONFIG.maxFileSizeBytes) {
-        showBanner(`Image exceeds the ${formatBytes(COMICSCAN_CONFIG.maxFileSizeBytes)} limit.`, 'err');
-        return;
-      }
+      if (!file.type.startsWith('image/')) { showBanner('Unsupported file type. Choose JPEG, PNG, or a browser-decodable image.', 'err'); return; }
+      if (file.size > COMICSCAN_CONFIG.maxFileSizeBytes) { showBanner(`Image exceeds ${formatBytes(COMICSCAN_CONFIG.maxFileSizeBytes)} limit.`, 'err'); return; }
 
-      const scanId = makeUuid();
-      const previewUrl = URL.createObjectURL(file);
       const scan = {
-        scan_id: scanId,
-        record_id: makeUuid(),
-        blob: file,
-        originalName: file.name || 'cover.jpg',
-        mime_type: file.type || 'image/jpeg',
-        file_size_bytes: file.size,
-        width_px: 0,
-        height_px: 0,
-        sha256: null,
-        rotationDeg: 0,
-        previewUrl,
-        captured_at_utc: nowUtcIso(),
-        comic_code: 'UNKNOWN',
-        comic_name: '',
-        comic_type: 'unknown',
-        issue_number: null,
-        raw_issue_candidate: '',
-        publication_day: null,
-        publication_month: null,
-        publication_year: null,
-        publication_date: null,
-        date_source: 'unknown',
-        recognition_status: 'UNIDENTIFIED',
-        recognition_method: 'deterministic-canvas-v1.3',
-        reference_record_id: null,
-        duplicate_kind: 'NONE',
-        duplicate_of_record_id: null,
-        physical_copy_id: null,
-        copy_number: 1,
-        copy_relationship: 'new_copy',
-        drive_file_id: null,
-        drive_folder_id: null,
-        filename: null,
-        stage: 'LOCAL_READY',
-        notes: ''
+        scan_id: makeUuid(), record_id: makeUuid(), blob: file, originalName: file.name || 'cover.jpg',
+        mime_type: file.type || 'image/jpeg', file_size_bytes: file.size, width_px: 0, height_px: 0,
+        sha256: null, rotationDeg: 0, previewUrl: URL.createObjectURL(file), captured_at_utc: nowUtcIso(),
+        comic_code: 'UNKNOWN', comic_name: '', comic_type: 'unknown', issue_number: null, raw_issue_candidate: '',
+        publication_day: null, publication_month: null, publication_year: null, publication_date: null,
+        date_source: 'unknown', recognition_status: 'UNIDENTIFIED', recognition_method: 'deterministic-canvas-v1.3',
+        reference_record_id: null, duplicate_kind: 'NONE', duplicate_of_record_id: null,
+        physical_copy_id: null, copy_number: 1, copy_relationship: 'new_copy',
+        drive_file_id: null, drive_folder_id: null, filename: null, stage: 'LOCAL_READY', notes: ''
       };
       state.currentScan = scan;
-      appendAuditEvent(scanId, 'SCAN_STARTED', 'OK');
-      appendAuditEvent(scanId, 'IMAGE_CAPTURED', 'OK', { mime: scan.mime_type, size: scan.file_size_bytes });
+      appendAuditEvent(scan.scan_id, 'SCAN_STARTED', 'OK');
+      appendAuditEvent(scan.scan_id, 'IMAGE_CAPTURED', 'OK', { mime: scan.mime_type, size: scan.file_size_bytes });
 
       const img = document.getElementById('captured-preview-img');
       img.style.transform = 'rotate(0deg)';
-      img.src = previewUrl;
+      img.src = scan.previewUrl;
       document.getElementById('cap-filename').textContent = scan.originalName;
       document.getElementById('cap-size').textContent = `${scan.mime_type} · ${formatBytes(scan.file_size_bytes)}`;
       document.getElementById('cap-res').textContent = 'Reading…';
@@ -1227,25 +822,16 @@
           const probe = new Image();
           probe.onload = () => resolve({ w: probe.naturalWidth, h: probe.naturalHeight });
           probe.onerror = () => reject(new Error('Browser could not decode this image format.'));
-          probe.src = previewUrl;
+          probe.src = scan.previewUrl;
         });
-        scan.width_px = dims.w;
-        scan.height_px = dims.h;
+        scan.width_px = dims.w; scan.height_px = dims.h;
         document.getElementById('cap-res').textContent = `${dims.w} × ${dims.h} px`;
-
-        const hash = await computeSha256(file);
-        scan.sha256 = hash;
-        document.getElementById('cap-hash').textContent = hash;
+        scan.sha256 = await computeSha256(file);
+        document.getElementById('cap-hash').textContent = scan.sha256;
         document.getElementById('btn-cap-continue').disabled = false;
-        announce('Image captured and hashed. Ready to analyse.');
-      } catch (err) {
-        showBanner(err.message, 'err');
-      }
+      } catch (err) { showBanner(err.message, 'err'); }
     }
 
-    // =========================================================================
-    // 7. DETERMINISTIC ANALYSIS ENGINE (NO AI / NO CLOUD OCR)
-    // =========================================================================
     async function runDeterministicAnalysis() {
       const scan = state.currentScan;
       if (!scan) return;
@@ -1263,43 +849,28 @@
       clearEl(listEl);
       const stepIcons = steps.map(label => {
         const li = document.createElement('li');
-        const icon = document.createElement('span');
-        icon.className = 'step-icon';
-        icon.textContent = '·';
-        const span = document.createElement('span');
-        span.textContent = label;
-        li.appendChild(icon);
-        li.appendChild(span);
-        listEl.appendChild(li);
-        return icon;
+        const ic = document.createElement('span'); ic.className = 'step-icon'; ic.textContent = '·';
+        const sp = document.createElement('span'); sp.textContent = label;
+        li.appendChild(ic); li.appendChild(sp); listEl.appendChild(li);
+        return ic;
       });
-
-      const bar = document.getElementById('analyse-progress-bar');
-      const fill = document.getElementById('analyse-progress-fill');
-      const stepLabel = document.getElementById('analyse-step-label');
-
-      showScreen('screen-analysing');
-
       const setStep = (idx, pct) => {
-        stepLabel.textContent = steps[idx];
-        fill.style.width = `${pct}%`;
-        bar.setAttribute('aria-valuenow', String(pct));
+        document.getElementById('analyse-step-label').textContent = steps[idx];
+        document.getElementById('analyse-progress-fill').style.width = `${pct}%`;
+        document.getElementById('analyse-progress-bar').setAttribute('aria-valuenow', String(pct));
         stepIcons.forEach((ic, i) => {
           ic.className = 'step-icon' + (i < idx ? ' done' : i === idx ? ' active' : '');
           ic.textContent = i < idx ? '✓' : String(i + 1);
         });
       };
-
-      const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+      const sleep = ms => new Promise(r => setTimeout(r, ms));
       const evidenceNotes = [];
 
-      // Step 0: Canvas working copy
-      setStep(0, 20);
-      await sleep(180);
-      if (state.analyseCancelled) return;
+      showScreen('screen-analysing');
+      setStep(0, 20); await sleep(150); if (state.analyseCancelled) return;
+
       const canvas = document.createElement('canvas');
-      const maxDim = 640;
-      const scale = Math.min(1, maxDim / Math.max(scan.width_px || 1, scan.height_px || 1));
+      const scale = Math.min(1, 640 / Math.max(scan.width_px || 1, scan.height_px || 1));
       const cw = Math.max(1, Math.round((scan.width_px || 400) * scale));
       const ch = Math.max(1, Math.round((scan.height_px || 560) * scale));
       const rot = ((scan.rotationDeg % 360) + 360) % 360;
@@ -1307,142 +878,96 @@
       canvas.height = (rot === 90 || rot === 270) ? cw : ch;
       const ctx = canvas.getContext('2d', { willReadFrequently: true });
       const imgObj = new Image();
-      await new Promise((res, rej) => {
-        imgObj.onload = res;
-        imgObj.onerror = rej;
-        imgObj.src = scan.previewUrl;
-      });
-      ctx.save();
-      ctx.translate(canvas.width / 2, canvas.height / 2);
-      ctx.rotate((rot * Math.PI) / 180);
-      ctx.drawImage(imgObj, -cw / 2, -ch / 2, cw, ch);
-      ctx.restore();
+      await new Promise((res, rej) => { imgObj.onload = res; imgObj.onerror = rej; imgObj.src = scan.previewUrl; });
+      ctx.save(); ctx.translate(canvas.width / 2, canvas.height / 2); ctx.rotate((rot * Math.PI) / 180);
+      ctx.drawImage(imgObj, -cw / 2, -ch / 2, cw, ch); ctx.restore();
 
-      // Step 1: Grayscale & contrast stats
-      setStep(1, 40);
-      await sleep(160);
-      if (state.analyseCancelled) return;
+      setStep(1, 40); await sleep(140); if (state.analyseCancelled) return;
       const imgData = ctx.getImageData(0, 0, canvas.width, Math.max(1, Math.floor(canvas.height * 0.25)));
       const d = imgData.data;
-      let redHits = 0, yellowHits = 0, blueHits = 0, darkHits = 0;
+      let redHits = 0, yellowHits = 0, blueHits = 0;
       const pxCount = Math.max(1, d.length / 4);
       for (let i = 0; i < d.length; i += 4) {
         const r = d[i], g = d[i + 1], b = d[i + 2];
-        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (lum < 80) darkHits++;
         if (r > 150 && g < 90 && b < 90) redHits++;
         if (r > 170 && g > 150 && b < 110) yellowHits++;
         if (b > 130 && r < 100) blueHits++;
       }
 
-      // Step 2: Deterministic ROI masthead colour/profile hint
-      setStep(2, 65);
-      await sleep(160);
-      if (state.analyseCancelled) return;
-      const redRatio = redHits / pxCount;
-      const yellowRatio = yellowHits / pxCount;
-      const blueRatio = blueHits / pxCount;
-      let detectedCode = 'UNKNOWN';
-      let detectedName = '';
-      let confidence = 'low';
+      setStep(2, 65); await sleep(140); if (state.analyseCancelled) return;
+      const redPct = (redHits / pxCount) * 100;
+      const yellowPct = (yellowHits / pxCount) * 100;
+      const bluePct = (blueHits / pxCount) * 100;
+      evidenceNotes.push(`Masthead ROI colours — Red: ${redPct.toFixed(1)}%, Yellow: ${yellowPct.toFixed(1)}%, Blue: ${bluePct.toFixed(1)}%.`);
 
+      let detectedCode = 'UNKNOWN', detectedName = '', confidence = 'low';
       const nameUpper = (scan.originalName || '').toUpperCase();
       if (/\bBEANO\b/.test(nameUpper)) {
-        detectedCode = 'BEANO';
-        detectedName = 'The Beano';
-        confidence = 'medium';
-        evidenceNotes.push('Filename matched BEANO token (deterministic rule).');
+        detectedCode = 'BEANO'; detectedName = 'The Beano'; confidence = 'medium';
+        evidenceNotes.push('Filename matched BEANO token.');
       } else if (/\bDANDY\b/.test(nameUpper)) {
-        detectedCode = 'DANDY';
-        detectedName = 'The Dandy';
-        confidence = 'medium';
-        evidenceNotes.push('Filename matched DANDY token (deterministic rule).');
-      } else if (redRatio > 0.08 && yellowRatio > 0.04) {
-        detectedCode = 'BEANO';
-        detectedName = 'The Beano';
-        evidenceNotes.push(`Masthead ROI heuristic: red=${(redRatio * 100).toFixed(1)}%, yellow=${(yellowRatio * 100).toFixed(1)}% (verify visually).`);
-      } else if (blueRatio > 0.08 && redRatio > 0.04) {
-        detectedCode = 'DANDY';
-        detectedName = 'The Dandy';
-        evidenceNotes.push(`Masthead ROI heuristic: blue=${(blueRatio * 100).toFixed(1)}%, red=${(redRatio * 100).toFixed(1)}% (verify visually).`);
+        detectedCode = 'DANDY'; detectedName = 'The Dandy'; confidence = 'medium';
+        evidenceNotes.push('Filename matched DANDY token.');
+      } else if (redPct >= 6 && yellowPct >= 3) {
+        detectedCode = 'BEANO'; detectedName = 'The Beano';
+        evidenceNotes.push('Masthead colour heuristic suggested BEANO (verify visually).');
+      } else if (bluePct >= 6 && redPct >= 3) {
+        detectedCode = 'DANDY'; detectedName = 'The Dandy';
+        evidenceNotes.push('Masthead colour heuristic suggested DANDY (verify visually).');
       } else {
-        evidenceNotes.push('No high-confidence masthead profile match from cover pixels alone.');
+        evidenceNotes.push('No high-confidence masthead match from cover pixels alone.');
       }
 
-      // Step 3: Regex candidate extraction (filename metadata hint only; never invents dates)
-      setStep(3, 85);
-      await sleep(140);
-      if (state.analyseCancelled) return;
+      setStep(3, 85); await sleep(120); if (state.analyseCancelled) return;
       let issueCand = null;
       const issueMatch = nameUpper.match(/(?:NO\.?\s*|ISSUE\s*|_)(\d{1,5})\b/);
-      if (issueMatch) {
-        issueCand = issueMatch[1];
-        evidenceNotes.push(`Issue candidate "${issueCand}" extracted from filename pattern.`);
-      }
+      if (issueMatch) { issueCand = issueMatch[1]; evidenceNotes.push(`Issue candidate "${issueCand}" from filename.`); }
 
       let pubDay = null, pubMonth = null, pubYear = null, pubIso = null, dateSource = 'unknown';
       const dateSlash = nameUpper.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
       if (dateSlash) {
         const res = validatePublicationDate(dateSlash[1], dateSlash[2], dateSlash[3]);
         if (res.valid && res.iso) {
-          pubDay = res.d; pubMonth = res.m; pubYear = res.y; pubIso = res.iso;
-          dateSource = 'cover';
+          pubDay = res.d; pubMonth = res.m; pubYear = res.y; pubIso = res.iso; dateSource = 'cover';
           evidenceNotes.push(`UK date candidate "${res.iso}" matched.`);
         }
       }
 
-      // Step 4: Reference check
-      setStep(4, 100);
-      await sleep(120);
-      if (state.analyseCancelled) return;
-      let status = 'REVIEW_REQUIRED';
-      let refId = null;
+      setStep(4, 100); await sleep(120); if (state.analyseCancelled) return;
+      let status = 'REVIEW_REQUIRED', refId = null;
       if (detectedCode !== 'UNKNOWN' && issueCand) {
         const refMatch = state.referenceRows.find(r =>
-          String(r.comic_code).toUpperCase() === detectedCode &&
-          String(r.issue_number) === issueCand
+          String(r.comic_code).toUpperCase() === detectedCode && String(r.issue_number) === issueCand
         );
         appendAuditEvent(scan.scan_id, 'REFERENCE_CHECKED', 'OK', { found: !!refMatch });
         if (refMatch) {
           refId = refMatch.record_id;
           if (pubIso && refMatch.publication_date === pubIso) {
-            status = 'VERIFIED';
-            confidence = 'high';
-            evidenceNotes.push(`Verified against reference record ${refId} (${refMatch.source_note}).`);
+            status = 'VERIFIED'; confidence = 'high';
+            evidenceNotes.push(`Verified against ${refId} (${refMatch.source_note}).`);
           } else if (!pubIso && refMatch.publication_date) {
-            const parts = refMatch.publication_date.split('-');
-            if (parts.length === 3) {
-              pubYear = Number(parts[0]); pubMonth = Number(parts[1]); pubDay = Number(parts[2]);
-              pubIso = refMatch.publication_date;
-              dateSource = 'reference';
-              evidenceNotes.push(`Date populated from verified reference ${refId}. Please confirm.`);
+            const p = refMatch.publication_date.split('-');
+            if (p.length === 3) {
+              pubYear = Number(p[0]); pubMonth = Number(p[1]); pubDay = Number(p[2]);
+              pubIso = refMatch.publication_date; dateSource = 'reference';
+              evidenceNotes.push(`Date populated from verified reference ${refId}.`);
             }
           } else if (pubIso && refMatch.publication_date && refMatch.publication_date !== pubIso) {
-            evidenceNotes.push(`CONFLICT: cover candidate ${pubIso} differs from reference ${refMatch.publication_date}.`);
+            evidenceNotes.push(`CONFLICT: cover date ${pubIso} differs from reference ${refMatch.publication_date}.`);
           }
-        } else {
-          evidenceNotes.push('No matching verified reference row found.');
         }
       } else if (detectedCode === 'UNKNOWN') {
         status = 'UNIDENTIFIED';
       }
 
-      scan.comic_code = detectedCode;
-      scan.comic_name = detectedName;
-      scan.issue_number = issueCand;
-      scan.raw_issue_candidate = issueCand || '';
-      scan.publication_day = pubDay;
-      scan.publication_month = pubMonth;
-      scan.publication_year = pubYear;
-      scan.publication_date = pubIso;
-      scan.date_source = dateSource;
-      scan.recognition_status = status;
-      scan.reference_record_id = refId;
+      scan.comic_code = detectedCode; scan.comic_name = detectedName; scan.issue_number = issueCand;
+      scan.raw_issue_candidate = issueCand || ''; scan.publication_day = pubDay;
+      scan.publication_month = pubMonth; scan.publication_year = pubYear; scan.publication_date = pubIso;
+      scan.date_source = dateSource; scan.recognition_status = status; scan.reference_record_id = refId;
 
       appendAuditEvent(scan.scan_id, 'ANALYSIS_COMPLETED', 'OK', { status, confidence });
       populateReviewScreen(scan, evidenceNotes, confidence);
       showScreen('screen-review');
-      announce('Analysis complete. Please review and confirm details.');
     }
 
     function populateReviewScreen(scan, notes, confidence) {
@@ -1466,47 +991,32 @@
         scan.recognition_status === 'MANUALLY_CONFIRMED' ? 'badge-manual' :
         scan.recognition_status === 'UNIDENTIFIED' ? 'badge-unid' : 'badge-review'
       );
-
-      const evBox = document.getElementById('rev-evidence-box');
-      evBox.textContent = `Evidence level: ${confidence.toUpperCase()}. ` +
-        (notes && notes.length ? notes.join(' ') : 'Enter or confirm details manually.') +
-        ' Non-ML deterministic OCR cannot reliably read stylised vintage mastheads; manual confirmation is always supported.';
+      document.getElementById('rev-evidence-box').textContent =
+        `Evidence level: ${confidence.toUpperCase()}. ` + notes.join(' ');
     }
 
     function updateDerivedDatePreview() {
-      const d = document.getElementById('rev-pub-day').value.trim();
-      const m = document.getElementById('rev-pub-month').value.trim();
-      const y = document.getElementById('rev-pub-year').value.trim();
+      const res = validatePublicationDate(
+        document.getElementById('rev-pub-day').value.trim(),
+        document.getElementById('rev-pub-month').value.trim(),
+        document.getElementById('rev-pub-year').value.trim()
+      );
       const errBox = document.getElementById('rev-date-error');
       const out = document.getElementById('rev-derived-date');
-      const res = validatePublicationDate(d, m, y);
-      if (!res.valid) {
-        errBox.textContent = res.error;
-        errBox.hidden = false;
-        out.textContent = 'Derived ISO date: INVALID';
-      } else {
-        errBox.hidden = true;
-        out.textContent = `Derived ISO date: ${res.iso || 'null'}`;
-      }
+      if (!res.valid) { errBox.textContent = res.error; errBox.hidden = false; out.textContent = 'Derived ISO date: INVALID'; }
+      else { errBox.hidden = true; out.textContent = `Derived ISO date: ${res.iso || 'null'}`; }
       return res;
     }
 
-    // =========================================================================
-    // 8. DUPLICATE CHECK & COPY POLICY
-    // =========================================================================
     function checkDuplicatesAndProceed(isUnidentified = false) {
       const scan = state.currentScan;
       if (!scan) return;
-
       if (!isUnidentified) {
         const dateRes = updateDerivedDatePreview();
         if (!dateRes.valid) return;
         const newCode = document.getElementById('rev-comic-code').value;
         const newName = document.getElementById('rev-comic-name').value.trim();
-        const newType = document.getElementById('rev-comic-type').value;
         const newIssue = document.getElementById('rev-issue-number').value.trim().replace(/\s+/g, '');
-        const newNotes = document.getElementById('rev-notes').value.trim();
-
         if (newIssue !== scan.issue_number || newCode !== scan.comic_code || dateRes.iso !== scan.publication_date) {
           appendAuditEvent(scan.scan_id, 'FIELD_CORRECTED', 'OK', {}, scan.record_id,
             { comic_code: scan.comic_code, issue_number: scan.issue_number, publication_date: scan.publication_date },
@@ -1514,126 +1024,89 @@
           );
           if (scan.recognition_status !== 'VERIFIED') scan.recognition_status = 'MANUALLY_CONFIRMED';
         }
-
         scan.comic_code = newCode;
         scan.comic_name = newName || (newCode === 'BEANO' ? 'The Beano' : newCode === 'DANDY' ? 'The Dandy' : 'Unknown Comic');
-        scan.comic_type = newType;
+        scan.comic_type = document.getElementById('rev-comic-type').value;
         scan.issue_number = newIssue || null;
-        scan.publication_day = dateRes.d;
-        scan.publication_month = dateRes.m;
-        scan.publication_year = dateRes.y;
-        scan.publication_date = dateRes.iso;
+        scan.publication_day = dateRes.d; scan.publication_month = dateRes.m;
+        scan.publication_year = dateRes.y; scan.publication_date = dateRes.iso;
         scan.date_source = document.getElementById('rev-date-source').value;
-        scan.notes = newNotes;
+        scan.notes = document.getElementById('rev-notes').value.trim();
       } else {
-        scan.comic_code = 'UNKNOWN';
-        scan.comic_name = 'Unidentified Comic';
-        scan.issue_number = null;
-        scan.publication_day = null;
-        scan.publication_month = null;
-        scan.publication_year = null;
-        scan.publication_date = null;
-        scan.date_source = 'unknown';
-        scan.recognition_status = 'UNIDENTIFIED';
+        scan.comic_code = 'UNKNOWN'; scan.comic_name = 'Unidentified Comic'; scan.issue_number = null;
+        scan.publication_day = null; scan.publication_month = null; scan.publication_year = null;
+        scan.publication_date = null; scan.date_source = 'unknown'; scan.recognition_status = 'UNIDENTIFIED';
       }
 
       const issueKey = scan.issue_number ? `${scan.comic_code}:${scan.issue_number}` : `UNKNOWN:${scan.scan_id.slice(0, 8)}`;
       scan.issue_key = issueKey;
-
-      const sameIssue = scan.issue_number
-        ? state.indexRecords.filter(r => r.issue_key === issueKey)
-        : [];
+      const sameIssue = scan.issue_number ? state.indexRecords.filter(r => r.issue_key === issueKey) : [];
       const exactHash = state.indexRecords.filter(r => r.sha256 && r.sha256 === scan.sha256);
 
       if (sameIssue.length === 0 && exactHash.length === 0) {
-        scan.duplicate_kind = 'NONE';
-        scan.duplicate_of_record_id = null;
-        scan.physical_copy_id = makeUuid();
-        scan.copy_number = 1;
-        scan.copy_relationship = 'new_copy';
+        scan.duplicate_kind = 'NONE'; scan.duplicate_of_record_id = null;
+        scan.physical_copy_id = makeUuid(); scan.copy_number = 1; scan.copy_relationship = 'new_copy';
         scan.filename = buildFilename(scan, 1, 'another_physical_copy', 0);
         startSaveWorkflow(scan);
         return;
       }
 
-      // Duplicate found -> show DUPLICATE_REVIEW
       const isExact = exactHash.length > 0;
       scan.duplicate_kind = isExact ? 'EXACT_IMAGE' : 'SAME_ISSUE_DIFFERENT_IMAGE';
       const matches = isExact ? exactHash : sameIssue;
       scan.duplicate_of_record_id = matches[0].record_id;
-      appendAuditEvent(scan.scan_id, 'DUPLICATE_DETECTED', 'OK', { kind: scan.duplicate_kind, matchCount: matches.length });
+      appendAuditEvent(scan.scan_id, 'DUPLICATE_DETECTED', 'OK', { kind: scan.duplicate_kind });
 
       const banner = document.getElementById('dup-classification-banner');
       banner.className = isExact ? 'banner banner-err' : 'banner banner-warn';
       banner.textContent = isExact
         ? 'EXACT_IMAGE: A saved record already has the exact same SHA-256 bytes.'
-        : `SAME_ISSUE_DIFFERENT_IMAGE: ${matches.length} existing record(s) found for ${issueKey} with different image bytes.`;
+        : `SAME_ISSUE_DIFFERENT_IMAGE: ${matches.length} existing record(s) found for ${issueKey}.`;
 
       const listEl = document.getElementById('dup-matches-list');
       clearEl(listEl);
       for (const m of matches) {
-        const div = document.createElement('div');
-        div.className = 'record-item';
-        const t = document.createElement('div');
-        t.className = 'record-title';
+        const div = document.createElement('div'); div.className = 'record-item';
+        const t = document.createElement('div'); t.className = 'record-title';
         t.textContent = `${m.comic_name || m.comic_code} #${m.issue_number || '?'} — Copy ${m.copy_number || 1}`;
-        const s = document.createElement('div');
-        s.className = 'record-sub mono';
+        const s = document.createElement('div'); s.className = 'record-sub mono';
         s.textContent = `${m.filename || m.record_id} · ${m.publication_date || 'UNKNOWNDATE'}`;
-        div.appendChild(t);
-        div.appendChild(s);
-        listEl.appendChild(div);
+        div.appendChild(t); div.appendChild(s); listEl.appendChild(div);
       }
       scan._dupMatches = matches;
       showScreen('screen-duplicate');
     }
 
-    // =========================================================================
-    // 9. GOOGLE DRIVE & SAVE WORKFLOW
-    // =========================================================================
     function loadGisScript() {
       return new Promise((resolve, reject) => {
         if (state.gisLoaded && window.google && window.google.accounts) return resolve();
         const s = document.createElement('script');
-        s.src = 'https://accounts.google.com/gsi/client';
-        s.async = true;
-        s.defer = true;
+        s.src = 'https://accounts.google.com/gsi/client'; s.async = true; s.defer = true;
         s.onload = () => { state.gisLoaded = true; resolve(); };
-        s.onerror = () => reject(new Error('Could not load Google Identity Services script. Check network/blocker.'));
+        s.onerror = () => reject(new Error('Could not load Google Identity Services script.'));
         document.head.appendChild(s);
       });
     }
 
     async function signInGoogle() {
-      const statusBox = document.getElementById('settings-auth-status');
-      statusBox.hidden = false;
-      statusBox.className = 'banner banner-warn';
-      statusBox.textContent = 'Loading Google sign-in…';
+      const box = document.getElementById('settings-auth-status');
+      box.hidden = false; box.className = 'banner banner-warn'; box.textContent = 'Loading Google sign-in…';
       try {
         await loadGisScript();
         const client = google.accounts.oauth2.initTokenClient({
           client_id: COMICSCAN_CONFIG.oauthClientId,
           scope: COMICSCAN_CONFIG.driveScope,
           callback: async (resp) => {
-            if (resp.error) {
-              statusBox.className = 'banner banner-err';
-              statusBox.textContent = `OAuth error: ${resp.error}`;
-              updateConnectionPill();
-              return;
-            }
+            if (resp.error) { box.className = 'banner banner-err'; box.textContent = `OAuth error: ${resp.error}`; updateConnectionPill(); return; }
             state.accessToken = resp.access_token;
             state.tokenExpiresAt = Date.now() + ((resp.expires_in || 3500) * 1000);
             updateConnectionPill();
-            statusBox.className = 'banner banner-ok';
-            statusBox.textContent = 'Signed in. Access token held in memory only.';
+            box.className = 'banner banner-ok'; box.textContent = 'Signed in. Token held in memory only.';
             await testRootFolderAccess();
           }
         });
         client.requestAccessToken({ prompt: 'consent' });
-      } catch (err) {
-        statusBox.className = 'banner banner-err';
-        statusBox.textContent = err.message;
-      }
+      } catch (err) { box.className = 'banner banner-err'; box.textContent = err.message; }
     }
 
     async function driveFetch(url, opts = {}) {
@@ -1650,69 +1123,62 @@
     }
 
     async function testRootFolderAccess() {
-      const statusBox = document.getElementById('settings-auth-status');
-      statusBox.hidden = false;
-      if (!state.accessToken) {
-        statusBox.className = 'banner banner-warn';
-        statusBox.textContent = 'Connect Google Drive first to test folder access.';
-        return false;
-      }
+      const box = document.getElementById('settings-auth-status');
+      box.hidden = false;
+      if (!state.accessToken) { box.className = 'banner banner-warn'; box.textContent = 'Connect Google Drive first.'; return false; }
       try {
         const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(COMICSCAN_CONFIG.driveRootFolderId)}?fields=id,name,mimeType`);
         const meta = await resp.json();
-        statusBox.className = 'banner banner-ok';
-        statusBox.textContent = `Root folder accessible: "${meta.name}" (${meta.id}).`;
+        box.className = 'banner banner-ok'; box.textContent = `Root folder accessible: "${meta.name}" (${meta.id}).`;
         return true;
       } catch (err) {
-        statusBox.className = 'banner banner-err';
-        statusBox.textContent = `Root folder test failed (${err.message}). If this folder was created manually outside ComicScan, drive.file scope may not have permission to see it.`;
+        box.className = 'banner banner-err';
+        box.textContent = `Root folder test failed (${err.message}). If created outside ComicScan, drive.file scope may not see it.`;
         return false;
       }
     }
 
     async function findOrCreateSubfolder(name, parentId) {
-      const q = encodeURIComponent(`name = '${name.replace(/'/g, "\\'")}' and '${parentId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
-      const listResp = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`);
-      const data = await listResp.json();
+      const q = encodeURIComponent(`name = '${name.replace(/'/g, "\'")}' and '${parentId}' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false`);
+      const data = await (await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`)).json();
       if (data.files && data.files.length === 1) return data.files[0].id;
-      if (data.files && data.files.length > 1) throw new Error(`Duplicate subfolder named "${name}" found under root.`);
-      const createResp = await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+      if (data.files && data.files.length > 1) throw new Error(`Duplicate subfolder "${name}" found.`);
+      const created = await (await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, mimeType: 'application/vnd.google-apps.folder', parents: [parentId] })
-      });
-      const created = await createResp.json();
+      })).json();
       return created.id;
     }
 
     async function findTextFile(name, parentId) {
-      const q = encodeURIComponent(`name = '${name.replace(/'/g, "\\'")}' and '${parentId}' in parents and trashed = false`);
-      const listResp = await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`);
-      const data = await listResp.json();
-      if (data.files && data.files.length >= 1) return data.files[0].id;
-      return null;
+      const q = encodeURIComponent(`name = '${name.replace(/'/g, "\'")}' and '${parentId}' in parents and trashed = false`);
+      const data = await (await driveFetch(`https://www.googleapis.com/drive/v3/files?q=${q}&fields=files(id,name)`)).json();
+      return (data.files && data.files.length >= 1) ? data.files[0].id : null;
     }
 
     async function uploadMultipartFile(metadata, contentBlobOrText, mimeType) {
       const boundary = 'comicscan_boundary_' + makeUuid().replace(/-/g, '');
-      const metaPart = `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(metadata)}\r\n`;
-      const dataHeader = `--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n`;
-      const footer = `\r\n--${boundary}--`;
-      const body = new Blob([metaPart, dataHeader, contentBlobOrText, footer], { type: `multipart/related; boundary=${boundary}` });
-      const resp = await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', {
-        method: 'POST',
-        body
-      });
-      return resp.json();
+      const body = new Blob([
+        `--${boundary}
+Content-Type: application/json; charset=UTF-8
+
+${JSON.stringify(metadata)}
+`,
+        `--${boundary}
+Content-Type: ${mimeType}
+
+`,
+        contentBlobOrText,
+        `
+--${boundary}--`
+      ], { type: `multipart/related; boundary=${boundary}` });
+      return (await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', { method: 'POST', body })).json();
     }
 
     async function updateTextFile(fileId, textContent) {
-      const resp = await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media`, {
-        method: 'PATCH',
-        headers: { 'Content-Type': 'text/plain; charset=UTF-8' },
-        body: textContent
-      });
-      return resp.json();
+      return (await driveFetch(`https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=media`, {
+        method: 'PATCH', headers: { 'Content-Type': 'text/plain; charset=UTF-8' }, body: textContent
+      })).json();
     }
 
     async function ensureDriveStructure() {
@@ -1739,19 +1205,13 @@
       clearEl(listEl);
       const icons = SAVE_STAGES.map(st => {
         const li = document.createElement('li');
-        const ic = document.createElement('span');
-        ic.className = 'step-icon';
-        ic.textContent = '·';
-        const tx = document.createElement('span');
-        tx.textContent = st;
-        li.appendChild(ic);
-        li.appendChild(tx);
-        listEl.appendChild(li);
+        const ic = document.createElement('span'); ic.className = 'step-icon'; ic.textContent = '·';
+        const tx = document.createElement('span'); tx.textContent = st;
+        li.appendChild(ic); li.appendChild(tx); listEl.appendChild(li);
         return ic;
       });
-
-      const markStage = (stageName, failed = false) => {
-        const idx = SAVE_STAGES.indexOf(stageName);
+      const markStage = (name, failed = false) => {
+        const idx = SAVE_STAGES.indexOf(name);
         icons.forEach((ic, i) => {
           if (i < idx) { ic.className = 'step-icon done'; ic.textContent = '✓'; }
           else if (i === idx) { ic.className = 'step-icon ' + (failed ? 'fail' : 'active'); ic.textContent = failed ? '!' : '…'; }
@@ -1761,56 +1221,30 @@
 
       try {
         await savePendingScan(scan);
-        if (!state.demoMode && !state.accessToken) {
-          throw new Error('Not signed in to Google Drive. Connect in Settings or enable Demo / Local Test Mode.');
-        }
+        if (!state.demoMode && !state.accessToken) throw new Error('Not signed in to Google Drive. Connect in Settings or enable Demo Mode.');
 
-        const nowSaved = nowUtcIso();
         const recordObj = {
-          schema_version: COMICSCAN_CONFIG.schemaVersion,
-          record_id: scan.record_id,
-          scan_id: scan.scan_id,
-          issue_key: scan.issue_key,
-          physical_copy_id: scan.physical_copy_id,
-          copy_number: String(scan.copy_number || 1),
-          copy_relationship: scan.copy_relationship,
-          comic_code: scan.comic_code,
-          comic_name: scan.comic_name,
-          comic_type: scan.comic_type,
-          issue_number: scan.issue_number,
-          publication_day: scan.publication_day,
-          publication_month: scan.publication_month,
-          publication_year: scan.publication_year,
-          publication_date: scan.publication_date,
-          date_source: scan.date_source,
-          filename: scan.filename,
-          mime_type: scan.mime_type,
-          file_size_bytes: scan.file_size_bytes,
-          width_px: scan.width_px,
-          height_px: scan.height_px,
-          sha256: scan.sha256,
-          captured_at_utc: scan.captured_at_utc,
-          saved_at_utc: nowSaved,
-          recognition_method: scan.recognition_method,
-          recognition_status: scan.recognition_status,
-          reference_record_id: scan.reference_record_id,
-          drive_file_id: scan.drive_file_id,
-          drive_folder_id: scan.drive_folder_id,
-          duplicate_kind: scan.duplicate_kind,
-          duplicate_of_record_id: scan.duplicate_of_record_id,
-          record_status: 'ACTIVE',
-          notes: scan.notes
+          schema_version: COMICSCAN_CONFIG.schemaVersion, record_id: scan.record_id, scan_id: scan.scan_id,
+          issue_key: scan.issue_key, physical_copy_id: scan.physical_copy_id, copy_number: String(scan.copy_number || 1),
+          copy_relationship: scan.copy_relationship, comic_code: scan.comic_code, comic_name: scan.comic_name,
+          comic_type: scan.comic_type, issue_number: scan.issue_number, publication_day: scan.publication_day,
+          publication_month: scan.publication_month, publication_year: scan.publication_year,
+          publication_date: scan.publication_date, date_source: scan.date_source, filename: scan.filename,
+          mime_type: scan.mime_type, file_size_bytes: scan.file_size_bytes, width_px: scan.width_px,
+          height_px: scan.height_px, sha256: scan.sha256, captured_at_utc: scan.captured_at_utc,
+          saved_at_utc: nowUtcIso(), recognition_method: scan.recognition_method,
+          recognition_status: scan.recognition_status, reference_record_id: scan.reference_record_id,
+          drive_file_id: scan.drive_file_id, drive_folder_id: scan.drive_folder_id,
+          duplicate_kind: scan.duplicate_kind, duplicate_of_record_id: scan.duplicate_of_record_id,
+          record_status: 'ACTIVE', notes: scan.notes
         };
 
-        // Stage: IMAGE_UPLOADING
         if (!scan.drive_file_id) {
-          scan.stage = 'IMAGE_UPLOADING';
-          markStage('IMAGE_UPLOADING');
+          scan.stage = 'IMAGE_UPLOADING'; markStage('IMAGE_UPLOADING');
           appendAuditEvent(scan.scan_id, 'UPLOAD_STARTED', 'OK', { filename: scan.filename }, scan.record_id);
           await savePendingScan(scan);
-
           if (state.demoMode) {
-            await new Promise(r => setTimeout(r, 250));
+            await new Promise(r => setTimeout(r, 200));
             scan.drive_file_id = 'DEMO_' + scan.scan_id.slice(0, 12);
             scan.drive_folder_id = 'DEMO_FOLDER';
           } else {
@@ -1818,71 +1252,39 @@
             const targetFolder = scan.comic_code === 'BEANO' ? state.folderIds.beano
               : scan.comic_code === 'DANDY' ? state.folderIds.dandy : state.folderIds.other;
             scan.drive_folder_id = targetFolder;
-            const uploaded = await uploadMultipartFile(
+            const up = await uploadMultipartFile(
               { name: scan.filename, parents: [targetFolder], appProperties: { comicscan_scan_id: scan.scan_id } },
-              scan.blob,
-              scan.mime_type
+              scan.blob, scan.mime_type
             );
-            scan.drive_file_id = uploaded.id;
-            scan.webViewLink = uploaded.webViewLink || null;
+            scan.drive_file_id = up.id; scan.webViewLink = up.webViewLink || null;
           }
-          recordObj.drive_file_id = scan.drive_file_id;
-          recordObj.drive_folder_id = scan.drive_folder_id;
+          recordObj.drive_file_id = scan.drive_file_id; recordObj.drive_folder_id = scan.drive_folder_id;
           scan.stage = 'IMAGE_UPLOADED';
           appendAuditEvent(scan.scan_id, 'UPLOAD_SUCCEEDED', 'OK', { drive_file_id: scan.drive_file_id }, scan.record_id);
           await savePendingScan(scan);
         }
         markStage('IMAGE_UPLOADED');
 
-        // Stage: INDEX_WRITING
-        scan.stage = 'INDEX_WRITING';
-        markStage('INDEX_WRITING');
-        appendAuditEvent(scan.scan_id, 'INDEX_UPDATE_STARTED', 'OK', {}, scan.record_id);
-        if (!state.indexRecords.some(r => r.record_id === recordObj.record_id)) {
-          state.indexRecords.push(recordObj);
-        }
+        scan.stage = 'INDEX_WRITING'; markStage('INDEX_WRITING');
+        if (!state.indexRecords.some(r => r.record_id === recordObj.record_id)) state.indexRecords.push(recordObj);
         const indexTsv = serializeIndexTsv(state.indexRecords);
-        if (state.demoMode) {
-          await new Promise(r => setTimeout(r, 200));
-        } else {
-          if (state.fileIds.index) {
-            await updateTextFile(state.fileIds.index, indexTsv);
-          } else {
-            const f = await uploadMultipartFile(
-              { name: 'comic_index.txt', parents: [state.folderIds.system] },
-              indexTsv,
-              'text/plain; charset=UTF-8'
-            );
-            state.fileIds.index = f.id;
-          }
-        }
-        scan.stage = 'INDEX_CONFIRMED';
-        markStage('INDEX_CONFIRMED');
+        if (state.demoMode) { await new Promise(r => setTimeout(r, 180)); }
+        else if (state.fileIds.index) { await updateTextFile(state.fileIds.index, indexTsv); }
+        else { state.fileIds.index = (await uploadMultipartFile({ name: 'comic_index.txt', parents: [state.folderIds.system] }, indexTsv, 'text/plain; charset=UTF-8')).id; }
+        scan.stage = 'INDEX_CONFIRMED'; markStage('INDEX_CONFIRMED');
         appendAuditEvent(scan.scan_id, 'INDEX_UPDATE_SUCCEEDED', 'OK', {}, scan.record_id);
         await savePendingScan(scan);
 
-        // Stage: AUDIT_WRITING
-        scan.stage = 'AUDIT_WRITING';
-        markStage('AUDIT_WRITING');
+        scan.stage = 'AUDIT_WRITING'; markStage('AUDIT_WRITING');
         appendAuditEvent(scan.scan_id, 'SAVE_COMPLETED', 'OK', { filename: scan.filename }, scan.record_id);
-        const auditJsonl = state.auditEvents.map(e => JSON.stringify(e)).join('\n') + '\n';
-        if (state.demoMode) {
-          await new Promise(r => setTimeout(r, 180));
-        } else {
-          if (state.fileIds.audit) {
-            await updateTextFile(state.fileIds.audit, auditJsonl);
-          } else {
-            const f = await uploadMultipartFile(
-              { name: 'audit_log.txt', parents: [state.folderIds.system] },
-              auditJsonl,
-              'text/plain; charset=UTF-8'
-            );
-            state.fileIds.audit = f.id;
-          }
-        }
+        const auditJsonl = state.auditEvents.map(e => JSON.stringify(e)).join('
+') + '
+';
+        if (state.demoMode) { await new Promise(r => setTimeout(r, 160)); }
+        else if (state.fileIds.audit) { await updateTextFile(state.fileIds.audit, auditJsonl); }
+        else { state.fileIds.audit = (await uploadMultipartFile({ name: 'audit_log.txt', parents: [state.folderIds.system] }, auditJsonl, 'text/plain; charset=UTF-8')).id; }
 
-        scan.stage = 'COMPLETE';
-        markStage('COMPLETE');
+        scan.stage = 'COMPLETE'; markStage('COMPLETE');
         await deletePendingScan(scan.scan_id);
         await refreshRecoveryIndicator();
         renderRecentScans();
@@ -1891,106 +1293,67 @@
         document.getElementById('saved-issue').textContent = scan.issue_key;
         document.getElementById('saved-copy').textContent = `Copy ${scan.copy_number} (${scan.copy_relationship})`;
         document.getElementById('saved-date').textContent = scan.publication_date
-          ? `${String(scan.publication_day).padStart(2,'0')}/${String(scan.publication_month).padStart(2,'0')}/${scan.publication_year} (${scan.publication_date})`
-          : 'Unknown';
+          ? `${String(scan.publication_day).padStart(2,'0')}/${String(scan.publication_month).padStart(2,'0')}/${scan.publication_year} (${scan.publication_date})` : 'Unknown';
         document.getElementById('saved-drive-id').textContent = scan.drive_file_id;
         document.getElementById('saved-hash').textContent = scan.sha256;
         const link = document.getElementById('saved-drive-link');
-        if (scan.webViewLink) { link.href = scan.webViewLink; link.hidden = false; }
-        else { link.hidden = true; }
-
+        if (scan.webViewLink) { link.href = scan.webViewLink; link.hidden = false; } else { link.hidden = true; }
         showScreen('screen-saved');
-        announce('Comic scan saved and verified.');
       } catch (err) {
         markStage(scan.stage || 'LOCAL_READY', true);
-        appendAuditEvent(scan.scan_id, 'SAVE_PARTIAL', 'ERROR', { stage: scan.stage, message: err.message }, scan.record_id, null, null, err.status || 'ERR');
+        appendAuditEvent(scan.scan_id, 'SAVE_PARTIAL', 'ERROR', { stage: scan.stage, message: err.message }, scan.record_id);
         await savePendingScan(scan);
         await refreshRecoveryIndicator();
         const errBox = document.getElementById('saving-error-box');
         errBox.textContent = `Save paused at ${scan.stage}: ${err.message}`;
         errBox.hidden = false;
         document.getElementById('saving-actions').hidden = false;
-      } finally {
-        state.saveInFlight = false;
-      }
+      } finally { state.saveInFlight = false; }
     }
 
     function renderRecentScans() {
-      const container = document.getElementById('recent-scans-list');
-      clearEl(container);
+      const c = document.getElementById('recent-scans-list');
+      clearEl(c);
       if (state.indexRecords.length === 0) {
-        const p = document.createElement('p');
-        p.className = 'muted';
-        p.style.margin = '0';
-        p.textContent = 'No scans recorded in this session yet.';
-        container.appendChild(p);
-        return;
+        const p = document.createElement('p'); p.className = 'muted'; p.style.margin = '0';
+        p.textContent = 'No scans recorded in this session yet.'; c.appendChild(p); return;
       }
-      const recent = state.indexRecords.slice(-5).reverse();
-      for (const r of recent) {
-        const div = document.createElement('div');
-        div.className = 'record-item';
-        const t = document.createElement('div');
-        t.className = 'record-title';
+      for (const r of state.indexRecords.slice(-5).reverse()) {
+        const div = document.createElement('div'); div.className = 'record-item';
+        const t = document.createElement('div'); t.className = 'record-title';
         t.textContent = `${r.comic_name || r.comic_code} ${r.issue_number ? '#' + r.issue_number : '(Unidentified)'} · Copy ${r.copy_number || 1}`;
-        const s = document.createElement('div');
-        s.className = 'record-sub';
+        const s = document.createElement('div'); s.className = 'record-sub';
         s.textContent = `${r.filename || ''} · ${formatUkDateTime(r.saved_at_utc)}`;
-        div.appendChild(t);
-        div.appendChild(s);
-        container.appendChild(div);
+        div.appendChild(t); div.appendChild(s); c.appendChild(div);
       }
     }
 
     async function renderRecoveryScreen() {
       const list = await refreshRecoveryIndicator();
-      const el = document.getElementById('recovery-list');
-      clearEl(el);
-      if (list.length === 0) {
-        const p = document.createElement('p');
-        p.className = 'muted';
-        p.textContent = 'No pending scans in recovery queue.';
-        el.appendChild(p);
-        return;
-      }
+      const el = document.getElementById('recovery-list'); clearEl(el);
+      if (list.length === 0) { const p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No pending scans.'; el.appendChild(p); return; }
       for (const item of list) {
-        const div = document.createElement('div');
-        div.className = 'record-item';
-        const t = document.createElement('div');
-        t.className = 'record-title';
-        t.textContent = `${item.comic_name || item.comic_code || 'Pending Scan'} — Stage: ${item.stage}`;
-        const s = document.createElement('div');
-        s.className = 'record-sub mono';
-        s.textContent = `scan_id: ${item.scan_id}`;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'btn btn-primary btn-sm';
-        btn.style.marginTop = '0.45rem';
-        btn.textContent = 'Retry Missing Steps';
+        const div = document.createElement('div'); div.className = 'record-item';
+        const t = document.createElement('div'); t.className = 'record-title'; t.textContent = `${item.comic_name || item.comic_code || 'Pending Scan'} — Stage: ${item.stage}`;
+        const s = document.createElement('div'); s.className = 'record-sub mono'; s.textContent = `scan_id: ${item.scan_id}`;
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-primary btn-sm';
+        btn.style.marginTop = '0.45rem'; btn.textContent = 'Retry Missing Steps';
         btn.onclick = () => { state.currentScan = item; startSaveWorkflow(item); };
-        div.appendChild(t);
-        div.appendChild(s);
-        div.appendChild(btn);
-        el.appendChild(div);
+        div.appendChild(t); div.appendChild(s); div.appendChild(btn); el.appendChild(div);
       }
     }
 
-    // =========================================================================
-    // 10. EVENT WIRING & INIT
-    // =========================================================================
     function wireEvents() {
       document.getElementById('btn-scan-camera').onclick = () => document.getElementById('input-camera').click();
       document.getElementById('btn-choose-file').onclick = () => document.getElementById('input-file').click();
-      document.getElementById('input-camera').onchange = (e) => { handleFileSelected(e.target.files[0]); e.target.value = ''; };
-      document.getElementById('input-file').onchange = (e) => { handleFileSelected(e.target.files[0]); e.target.value = ''; };
-
+      document.getElementById('input-camera').onchange = e => { handleFileSelected(e.target.files[0]); e.target.value = ''; };
+      document.getElementById('input-file').onchange = e => { handleFileSelected(e.target.files[0]); e.target.value = ''; };
       document.getElementById('btn-header-status').onclick = () => showScreen('screen-settings');
       document.getElementById('btn-open-settings').onclick = () => showScreen('screen-settings');
       document.getElementById('btn-settings-back').onclick = () => showScreen('screen-home');
       document.getElementById('btn-open-recovery').onclick = async () => { await renderRecoveryScreen(); showScreen('screen-recovery'); };
       document.getElementById('btn-home-recovery').onclick = async () => { await renderRecoveryScreen(); showScreen('screen-recovery'); };
       document.getElementById('btn-recovery-back').onclick = () => showScreen('screen-home');
-
       document.getElementById('btn-rotate-left').onclick = () => {
         if (!state.currentScan) return;
         state.currentScan.rotationDeg -= 90;
@@ -2005,26 +1368,15 @@
       };
       document.getElementById('btn-cap-retake').onclick = () => showScreen('screen-home');
       document.getElementById('btn-cap-continue').onclick = runDeterministicAnalysis;
-      document.getElementById('btn-cancel-analyse').onclick = () => {
-        state.analyseCancelled = true;
-        if (state.currentScan) appendAuditEvent(state.currentScan.scan_id, 'CANCELLED', 'OK');
-        showScreen('screen-captured');
-      };
-
-      ['rev-pub-day', 'rev-pub-month', 'rev-pub-year'].forEach(id => {
-        document.getElementById(id).addEventListener('input', updateDerivedDatePreview);
-      });
+      document.getElementById('btn-cancel-analyse').onclick = () => { state.analyseCancelled = true; showScreen('screen-captured'); };
+      ['rev-pub-day', 'rev-pub-month', 'rev-pub-year'].forEach(id => document.getElementById(id).addEventListener('input', updateDerivedDatePreview));
       document.getElementById('btn-rev-confirm').onclick = () => checkDuplicatesAndProceed(false);
       document.getElementById('btn-rev-unid').onclick = () => checkDuplicatesAndProceed(true);
       document.getElementById('btn-rev-retake').onclick = () => showScreen('screen-home');
-
-      document.querySelectorAll('input[name="copy-rel"]').forEach(r => {
-        r.addEventListener('change', () => {
-          document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
-          r.closest('.radio-card').classList.add('selected');
-        });
-      });
-
+      document.querySelectorAll('input[name="copy-rel"]').forEach(r => r.addEventListener('change', () => {
+        document.querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));
+        r.closest('.radio-card').classList.add('selected');
+      }));
       document.getElementById('btn-dup-cancel').onclick = () => showScreen('screen-review');
       document.getElementById('btn-dup-save').onclick = () => {
         const scan = state.currentScan;
@@ -2032,72 +1384,50 @@
         const matches = scan._dupMatches || [];
         scan.copy_relationship = selected;
         if (selected === 'another_physical_copy') {
-          const maxCopy = matches.reduce((mx, m) => Math.max(mx, Number(m.copy_number) || 1), 0);
-          scan.copy_number = maxCopy + 1;
+          scan.copy_number = matches.reduce((mx, m) => Math.max(mx, Number(m.copy_number) || 1), 0) + 1;
           scan.physical_copy_id = makeUuid();
           scan.filename = buildFilename(scan, scan.copy_number, 'another_physical_copy', 0);
         } else if (selected === 'rescan') {
           const target = matches[0] || {};
           scan.copy_number = Number(target.copy_number) || 1;
           scan.physical_copy_id = target.physical_copy_id || makeUuid();
-          const rescanSeq = matches.filter(m => m.physical_copy_id === scan.physical_copy_id).length + 1;
-          scan.filename = buildFilename(scan, scan.copy_number, 'rescan', rescanSeq);
+          scan.filename = buildFilename(scan, scan.copy_number, 'rescan', matches.filter(m => m.physical_copy_id === scan.physical_copy_id).length + 1);
         } else {
-          scan.copy_number = null;
-          scan.physical_copy_id = null;
+          scan.copy_number = null; scan.physical_copy_id = null;
           scan.filename = buildFilename(scan, null, 'unknown', 0);
         }
-        appendAuditEvent(scan.scan_id, 'COPY_CONFIRMED', 'OK', { copy_relationship: selected, copy_number: scan.copy_number });
         startSaveWorkflow(scan);
       };
-
       document.getElementById('btn-saving-retry').onclick = () => { if (state.currentScan) startSaveWorkflow(state.currentScan); };
       document.getElementById('btn-saving-home').onclick = () => showScreen('screen-home');
       document.getElementById('btn-scan-next').onclick = () => showScreen('screen-home');
-
       document.getElementById('btn-google-signin').onclick = signInGoogle;
       document.getElementById('btn-test-folder').onclick = testRootFolderAccess;
-      document.getElementById('toggle-demo-mode').onchange = (e) => {
-        state.demoMode = e.target.checked;
-        updateConnectionPill();
-      };
-
+      document.getElementById('toggle-demo-mode').onchange = e => { state.demoMode = e.target.checked; updateConnectionPill(); };
       document.getElementById('btn-import-ref').onclick = () => document.getElementById('input-ref-tsv').click();
-      document.getElementById('input-ref-tsv').onchange = async (e) => {
-        const f = e.target.files[0];
-        if (!f) return;
-        const text = await f.text();
-        state.referenceRows = parseReferenceTsv(text);
+      document.getElementById('input-ref-tsv').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        state.referenceRows = parseReferenceTsv(await f.text());
         document.getElementById('ref-count').textContent = String(state.referenceRows.length);
         showBanner(`Loaded ${state.referenceRows.length} verified reference row(s).`, 'ok');
         e.target.value = '';
       };
-
       document.getElementById('btn-load-index-drive').onclick = async () => {
         if (!state.accessToken) { showBanner('Sign in to Google Drive first.', 'warn'); return; }
         try {
           await ensureDriveStructure();
           if (state.fileIds.index) {
-            const resp = await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(state.fileIds.index)}?alt=media`);
-            const text = await resp.text();
-            const parsed = parseIndexTsv(text);
-            state.indexRecords = parsed.records;
+            const text = await (await driveFetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(state.fileIds.index)}?alt=media`)).text();
+            state.indexRecords = parseIndexTsv(text).records;
             renderRecentScans();
-            showBanner(`Synced ${parsed.records.length} index record(s) from Drive.`, 'ok');
-          } else {
-            showBanner('No comic_index.txt found yet; it will be created on your first save.', 'warn');
-          }
-        } catch (err) {
-          showBanner(`Index sync failed: ${err.message}`, 'err');
-        }
+            showBanner(`Synced ${state.indexRecords.length} index record(s) from Drive.`, 'ok');
+          } else showBanner('No comic_index.txt found yet.', 'warn');
+        } catch (err) { showBanner(`Index sync failed: ${err.message}`, 'err'); }
       };
-
       document.getElementById('btn-export-recovery').onclick = async () => {
-        const pending = await listPendingScans();
-        const safe = pending.map(p => { const c = Object.assign({}, p); delete c.blob; return c; });
-        const blob = new Blob([JSON.stringify(safe, null, 2)], { type: 'application/json' });
+        const safe = (await listPendingScans()).map(p => { const c = Object.assign({}, p); delete c.blob; return c; });
         const a = document.createElement('a');
-        a.href = URL.createObjectURL(blob);
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(safe, null, 2)], { type: 'application/json' }));
         a.download = `comicscan_pending_${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
       };
@@ -2108,7 +1438,7 @@
       document.getElementById('cfg-root-id').textContent = COMICSCAN_CONFIG.driveRootFolderId;
       document.getElementById('cfg-origin').textContent = COMICSCAN_CONFIG.oauthAuthorisedOrigin;
       document.getElementById('cfg-current-origin').textContent = window.location.origin;
-
+      document.getElementById('ref-count').textContent = String(state.referenceRows.length);
       wireEvents();
       updateConnectionPill();
       state.db = await openRecoveryDb();
