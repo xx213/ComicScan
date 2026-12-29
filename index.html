@@ -32,15 +32,9 @@
     *, *::before, *::after { box-sizing: border-box; }
 
     html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.45;
-      overflow-x: hidden;
-      -webkit-text-size-adjust: 100%;
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); font-size: 16px; line-height: 1.45;
+      overflow-x: hidden; -webkit-text-size-adjust: 100%;
     }
 
     .sr-only {
@@ -72,7 +66,6 @@
     .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #adb5bd; flex-shrink: 0; }
     .status-dot.connected { background: #38d975; }
     .status-dot.demo { background: var(--accent-yellow); }
-    .status-dot.error { background: #ff6b6b; }
 
     main { max-width: 720px; margin: 0 auto; padding: 1rem 0.85rem 3rem; }
     .card {
@@ -204,7 +197,7 @@
     <div class="header-inner">
       <div class="brand">
         <span class="brand-badge">ComicScan</span>
-        <span class="brand-sub">v1.3 · UK Archive</span>
+        <span class="brand-sub">v1.3.2 · UK Archive</span>
       </div>
       <button type="button" id="btn-header-status" class="status-pill" aria-label="Google Drive connection and settings">
         <span id="status-dot" class="status-dot"></span>
@@ -457,19 +450,20 @@
         <h2 id="settings-heading">Settings &amp; Google Drive</h2>
         <div class="meta-grid">
           <div style="grid-column:1 / -1;"><div class="meta-label">OAuth Client ID</div><div class="mono" id="cfg-client-id"></div></div>
-          <div style="grid-column:1 / -1;"><div class="meta-label">Drive Root Folder ID</div><div class="mono" id="cfg-root-id"></div></div>
+          <div style="grid-column:1 / -1;"><div class="meta-label">Active Drive Root Folder ID</div><div class="mono" id="cfg-root-id"></div></div>
           <div><div class="meta-label">Expected Origin</div><div class="mono" id="cfg-origin"></div></div>
           <div><div class="meta-label">Current Origin</div><div class="mono" id="cfg-current-origin"></div></div>
         </div>
 
         <div class="evidence-box">
           <strong>Requested OAuth Scope:</strong> <span class="mono">https://www.googleapis.com/auth/drive.file</span><br>
-          Used strictly for reading/writing your ComicScan archive folders and TXT files in Google Drive—never for image recognition.
+          Under <span class="mono">drive.file</span>, if a pre-existing Drive folder ID returns 404, ComicScan can create/link an app-owned archive folder automatically.
         </div>
 
         <div class="btn-row horizontal" style="margin-bottom:0.85rem;">
           <button type="button" id="btn-google-signin" class="btn btn-primary">Connect Google Drive</button>
-          <button type="button" id="btn-test-folder" class="btn btn-neutral">Test Root Folder Access</button>
+          <button type="button" id="btn-test-folder" class="btn btn-neutral">Test / Link Archive Root</button>
+          <button type="button" id="btn-reset-drive-ids" class="btn btn-neutral btn-sm">Reset Linked IDs</button>
         </div>
         <div id="settings-auth-status" class="banner banner-warn" hidden></div>
 
@@ -498,7 +492,7 @@
 
     const COMICSCAN_CONFIG = Object.freeze({
       appName: 'ComicScan',
-      appVersion: '1.3.0',
+      appVersion: '1.3.2',
       schemaVersion: '1.3',
       oauthClientId: '768272712622-1egm1q88kfremi8grh259lvri5qdo561.apps.googleusercontent.com',
       driveRootFolderId: '1eVoKJf9E-lJv_MLqjG-FvPTrTaNHxGAw',
@@ -528,23 +522,25 @@
     ]);
 
     const EMBEDDED_REFERENCE_ROWS = Object.freeze([
-      { record_id: 'REF-BEANO-1720', comic_code: 'BEANO', issue_number: '1720', publication_date: '1975-07-05', comic_type: 'weekly', source_note: 'Very Collectable (5 Jul 1975)', verified: 'true' },
-      { record_id: 'REF-BEANO-1980', comic_code: 'BEANO', issue_number: '1980', publication_date: '1980-06-28', comic_type: 'weekly', source_note: 'eBay UK #1980 (28 Jun 1980)', verified: 'true' },
-      { record_id: 'REF-BEANO-2244', comic_code: 'BEANO', issue_number: '2244', publication_date: '1985-07-20', comic_type: 'weekly', source_note: 'Very Collectable (20 Jul 1985)', verified: 'true' },
-      { record_id: 'REF-BEANO-2500', comic_code: 'BEANO', issue_number: '2500', publication_date: '1990-06-16', comic_type: 'weekly', source_note: 'Etsy UK #2500 (16 Jun 1990)', verified: 'true' },
-      { record_id: 'REF-BEANO-2765', comic_code: 'BEANO', issue_number: '2765', publication_date: '1995-07-15', comic_type: 'weekly', source_note: 'eBay UK #2765 (15 Jul 1995)', verified: 'true' },
-      { record_id: 'REF-BEANO-3000', comic_code: 'BEANO', issue_number: '3000', publication_date: '2000-01-15', comic_type: 'weekly', source_note: 'Comic Vine / eBay UK #3000 (15 Jan 2000)', verified: 'true' },
-      { record_id: 'REF-BEANO-3293', comic_code: 'BEANO', issue_number: '3293', publication_date: '2005-08-27', comic_type: 'weekly', source_note: 'eBay UK #3293 (27 Aug 2005)', verified: 'true' },
-      { record_id: 'REF-BEANO-3546', comic_code: 'BEANO', issue_number: '3546', publication_date: '2010-08-07', comic_type: 'weekly', source_note: 'Comic Vine #3546 (7 Aug 2010)', verified: 'true' },
-      { record_id: 'REF-BEANO-4056', comic_code: 'BEANO', issue_number: '4056', publication_date: '2020-10-10', comic_type: 'weekly', source_note: 'eBay UK #4056 (10 Oct 2020)', verified: 'true' }
+      { record_id: 'REF-BEANO-0001', comic_code: 'BEANO', issue_number: '1', publication_date: '1938-07-30', comic_type: 'weekly', source_note: 'Beano Wiki / Sotheby\'s (cover 30 Jul 1938)', verified: 'true' },
+      { record_id: 'REF-BEANO-2692', comic_code: 'BEANO', issue_number: '2692', publication_date: '1994-02-19', comic_type: 'weekly', source_note: 'Comic Vine / eBay UK (#2692, 19 Feb 1994)', verified: 'true' },
+      { record_id: 'REF-DANDY-0001', comic_code: 'DANDY', issue_number: '1', publication_date: '1937-12-04', comic_type: 'weekly', source_note: 'Wikipedia (#1, 4 Dec 1937)', verified: 'true' },
+      { record_id: 'REF-DANDY-2747', comic_code: 'DANDY', issue_number: '2747', publication_date: '1994-07-16', comic_type: 'weekly', source_note: 'Comic Vine / eBay UK (#2747, 16 Jul 1994)', verified: 'true' }
     ]);
+
+    const STORAGE_KEYS = Object.freeze({
+      linkedRootId: 'comicscan_linked_root_id_v1'
+    });
 
     const state = {
       accessToken: null,
       tokenExpiresAt: 0,
       gisLoaded: false,
       demoMode: false,
-      folderIds: { root: COMICSCAN_CONFIG.driveRootFolderId, beano: null, dandy: null, other: null, system: null, ref: null },
+      folderIds: {
+        root: localStorage.getItem(STORAGE_KEYS.linkedRootId) || COMICSCAN_CONFIG.driveRootFolderId,
+        beano: null, dandy: null, other: null, system: null, ref: null
+      },
       fileIds: { index: null, audit: null, ref: null },
       indexRecords: [],
       auditEvents: [],
@@ -598,9 +594,7 @@
           else if (n === 'n') out += '\n';
           else if (n === '\\') out += '\\';
           else out += '\\' + n;
-        } else {
-          out += v[i];
-        }
+        } else { out += v[i]; }
       }
       return out;
     }
@@ -616,7 +610,7 @@
     }
     function parseIndexTsv(text) {
       if (!text || !text.trim()) return { schema: COMICSCAN_CONFIG.schemaVersion, records: [] };
-      var rawLines = text.split('\r\n').join('\n').split('\r').join('\n').split('\n').filter(Boolean);
+      var rawLines = text.replace(/^\uFEFF/, '').split('\r\n').join('\n').split('\r').join('\n').split('\n').filter(Boolean);
       var idx = 0, schema = COMICSCAN_CONFIG.schemaVersion;
       if (rawLines[0].indexOf('# ComicScan index schema=') === 0) {
         schema = rawLines[0].split('=')[1].trim();
@@ -641,7 +635,7 @@
     }
     function parseReferenceTsv(text) {
       if (!text || !text.trim()) return [];
-      var lines = text.split('\r\n').join('\n').split('\n').filter(function(l) { return l.trim() && l.charAt(0) !== '#'; });
+      var lines = text.replace(/^\uFEFF/, '').split('\r\n').join('\n').split('\n').filter(function(l) { return l.trim() && l.charAt(0) !== '#'; });
       if (lines.length < 2) return [];
       var headers = lines[0].split('\t').map(tsvUnescape);
       var rows = [];
@@ -689,11 +683,6 @@
       if (copyRel === 'unknown') return comic + '_' + issue + '_' + datePart + '_PROV_' + scan.scan_id.slice(0, 8).toUpperCase() + '.' + ext;
       return comic + '_' + issue + '_' + datePart + '_COPY' + String(copyNumber || 1).padStart(2, '0') + '.' + ext;
     }
-    function announce(msg) {
-      var el = document.getElementById('aria-announcer');
-      el.textContent = '';
-      setTimeout(function() { el.textContent = msg; }, 30);
-    }
     function showBanner(msg, kind) {
       if (!kind) kind = 'warn';
       var el = document.getElementById('global-banner');
@@ -707,6 +696,12 @@
       var t = document.getElementById(id);
       if (t) t.classList.add('active');
       window.scrollTo(0, 0);
+    }
+    function updateConfigDisplay() {
+      document.getElementById('cfg-client-id').textContent = COMICSCAN_CONFIG.oauthClientId;
+      document.getElementById('cfg-root-id').textContent = state.folderIds.root;
+      document.getElementById('cfg-origin').textContent = COMICSCAN_CONFIG.oauthAuthorisedOrigin;
+      document.getElementById('cfg-current-origin').textContent = window.location.origin;
     }
     function updateConnectionPill() {
       var dot = document.getElementById('status-dot');
@@ -744,7 +739,7 @@
       return new Promise(function(resolve) {
         var tx = state.db.transaction('pending_scans', 'readwrite');
         var copy = Object.assign({}, scan);
-        delete copy.previewUrl;
+        delete copy.previewUrl; delete copy._coverCanvas; delete copy._dupMatches;
         tx.objectStore('pending_scans').put(copy);
         tx.oncomplete = function() { resolve(true); };
         tx.onerror = function() { resolve(false); };
@@ -911,21 +906,11 @@
 
       var detectedCode = 'UNKNOWN', detectedName = '', confidence = 'low';
       var nameUpper = (scan.originalName || '').toUpperCase();
-      if (/\bBEANO\b/.test(nameUpper)) {
-        detectedCode = 'BEANO'; detectedName = 'The Beano'; confidence = 'medium';
-        evidenceNotes.push('Filename matched BEANO token.');
-      } else if (/\bDANDY\b/.test(nameUpper)) {
-        detectedCode = 'DANDY'; detectedName = 'The Dandy'; confidence = 'medium';
-        evidenceNotes.push('Filename matched DANDY token.');
-      } else if (redPct >= 6 && yellowPct >= 3) {
-        detectedCode = 'BEANO'; detectedName = 'The Beano';
-        evidenceNotes.push('Masthead colour heuristic suggested BEANO (verify visually).');
-      } else if (bluePct >= 6 && redPct >= 3) {
-        detectedCode = 'DANDY'; detectedName = 'The Dandy';
-        evidenceNotes.push('Masthead colour heuristic suggested DANDY (verify visually).');
-      } else {
-        evidenceNotes.push('No high-confidence masthead match from cover pixels alone.');
-      }
+      if (/\bBEANO\b/.test(nameUpper)) { detectedCode = 'BEANO'; detectedName = 'The Beano'; confidence = 'medium'; evidenceNotes.push('Filename matched BEANO token.'); }
+      else if (/\bDANDY\b/.test(nameUpper)) { detectedCode = 'DANDY'; detectedName = 'The Dandy'; confidence = 'medium'; evidenceNotes.push('Filename matched DANDY token.'); }
+      else if (redPct >= 6 && yellowPct >= 3) { detectedCode = 'BEANO'; detectedName = 'The Beano'; evidenceNotes.push('Masthead colour heuristic suggested BEANO (verify visually).'); }
+      else if (bluePct >= 6 && redPct >= 3) { detectedCode = 'DANDY'; detectedName = 'The Dandy'; evidenceNotes.push('Masthead colour heuristic suggested DANDY (verify visually).'); }
+      else { evidenceNotes.push('No high-confidence masthead match from cover pixels alone.'); }
 
       setStep(3, 85); await sleep(120); if (state.analyseCancelled) return;
       var issueCand = null;
@@ -961,13 +946,9 @@
               pubIso = refMatch.publication_date; dateSource = 'reference';
               evidenceNotes.push('Date populated from verified reference ' + refId + '.');
             }
-          } else if (pubIso && refMatch.publication_date && refMatch.publication_date !== pubIso) {
-            evidenceNotes.push('CONFLICT: cover date ' + pubIso + ' differs from reference ' + refMatch.publication_date + '.');
           }
         }
-      } else if (detectedCode === 'UNKNOWN') {
-        status = 'UNIDENTIFIED';
-      }
+      } else if (detectedCode === 'UNKNOWN') { status = 'UNIDENTIFIED'; }
 
       scan.comic_code = detectedCode; scan.comic_name = detectedName; scan.issue_number = issueCand;
       scan.raw_issue_candidate = issueCand || ''; scan.publication_day = pubDay;
@@ -984,20 +965,12 @@
           if (!scan.publication_date && refAfterOcr.publication_date) {
             var rp = refAfterOcr.publication_date.split('-');
             if (rp.length === 3) {
-              scan.publication_year = Number(rp[0]);
-              scan.publication_month = Number(rp[1]);
-              scan.publication_day = Number(rp[2]);
-              scan.publication_date = refAfterOcr.publication_date;
-              scan.date_source = 'reference';
+              scan.publication_year = Number(rp[0]); scan.publication_month = Number(rp[1]); scan.publication_day = Number(rp[2]);
+              scan.publication_date = refAfterOcr.publication_date; scan.date_source = 'reference';
             }
           }
-          if (scan.publication_date && refAfterOcr.publication_date === scan.publication_date) {
-            status = 'VERIFIED';
-            confidence = 'high';
-          } else {
-            status = 'REVIEW_REQUIRED';
-            confidence = confidence === 'low' ? 'medium' : confidence;
-          }
+          status = (scan.publication_date && refAfterOcr.publication_date === scan.publication_date) ? 'VERIFIED' : 'REVIEW_REQUIRED';
+          confidence = status === 'VERIFIED' ? 'high' : (confidence === 'low' ? 'medium' : confidence);
           scan.recognition_status = status;
           evidenceNotes.push('Post-OCR reference check matched ' + refAfterOcr.record_id + '.');
         } else if (status === 'UNIDENTIFIED') {
@@ -1015,8 +988,7 @@
       document.getElementById('rev-comic-name').value = scan.comic_name || '';
       document.getElementById('rev-comic-type').value = scan.comic_type || 'unknown';
       document.getElementById('rev-issue-number').value = scan.issue_number || '';
-      document.getElementById('rev-issue-raw').textContent = scan.raw_issue_candidate
-        ? ('Raw candidate: ' + scan.raw_issue_candidate) : 'No raw issue candidate detected.';
+      document.getElementById('rev-issue-raw').textContent = scan.raw_issue_candidate ? ('Raw candidate: ' + scan.raw_issue_candidate) : 'No raw issue candidate detected.';
       document.getElementById('rev-pub-day').value = scan.publication_day !== null ? scan.publication_day : '';
       document.getElementById('rev-pub-month').value = scan.publication_month !== null ? scan.publication_month : '';
       document.getElementById('rev-pub-year').value = scan.publication_year !== null ? scan.publication_year : '';
@@ -1032,20 +1004,10 @@
         scan.recognition_status === 'UNIDENTIFIED' ? 'badge-unid' : 'badge-review'
       );
       var extraNotes = scan && scan._ocrText ? ['OCR text captured.'] : [];
-      document.getElementById('rev-evidence-box').textContent =
-        'Evidence level: ' + confidence.toUpperCase() + '. ' + notes.concat(extraNotes).join(' ');
-      var boxEl = document.getElementById('rev-crop-box');
-      var rawEl = document.getElementById('rev-ocr-raw');
-      var stEl = document.getElementById('rev-ocr-status');
-      if (boxEl && scan && scan._cropBox) {
-        boxEl.textContent = scan._cropBox.x + ',' + scan._cropBox.y + ' ' + scan._cropBox.w + 'x' + scan._cropBox.h;
-      }
-      if (rawEl && scan && typeof scan._ocrText === 'string') {
-        rawEl.textContent = scan._ocrText || '(no text detected)';
-      }
-      if (stEl && scan && scan._ocrStatus) {
-        stEl.textContent = scan._ocrStatus;
-      }
+      document.getElementById('rev-evidence-box').textContent = 'Evidence level: ' + confidence.toUpperCase() + '. ' + notes.concat(extraNotes).join(' ');
+      if (scan && scan._cropBox) document.getElementById('rev-crop-box').textContent = scan._cropBox.x + ',' + scan._cropBox.y + ' ' + scan._cropBox.w + 'x' + scan._cropBox.h;
+      if (scan && typeof scan._ocrText === 'string') document.getElementById('rev-ocr-raw').textContent = scan._ocrText || '(no text detected)';
+      if (scan && scan._ocrStatus) document.getElementById('rev-ocr-status').textContent = scan._ocrStatus;
     }
 
     function updateDerivedDatePreview() {
@@ -1081,8 +1043,8 @@
         scan.comic_name = newName || (newCode === 'BEANO' ? 'The Beano' : newCode === 'DANDY' ? 'The Dandy' : 'Unknown Comic');
         scan.comic_type = document.getElementById('rev-comic-type').value;
         scan.issue_number = newIssue || null;
-        scan.publication_day = dateRes.d; scan.publication_month = dateRes.m;
-        scan.publication_year = dateRes.y; scan.publication_date = dateRes.iso;
+        scan.publication_day = dateRes.d; scan.publication_month = dateRes.m; scan.publication_year = dateRes.y;
+        scan.publication_date = dateRes.iso;
         scan.date_source = document.getElementById('rev-date-source').value;
         scan.notes = document.getElementById('rev-notes').value.trim();
       } else {
@@ -1156,7 +1118,7 @@
             state.tokenExpiresAt = Date.now() + ((resp.expires_in || 3500) * 1000);
             updateConnectionPill();
             box.className = 'banner banner-ok'; box.textContent = 'Signed in. Token held in memory only.';
-            await testRootFolderAccess();
+            await testRootFolderAccess(true);
           }
         });
         client.requestAccessToken({ prompt: 'consent' });
@@ -1177,18 +1139,51 @@
       return resp;
     }
 
-    async function testRootFolderAccess() {
+    async function createFolder(name, parentId) {
+      var payload = { name: name, mimeType: 'application/vnd.google-apps.folder' };
+      if (parentId) payload.parents = [parentId];
+      var created = await (await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      })).json();
+      return created.id;
+    }
+
+    async function testRootFolderAccess(autoCreateOn404) {
       var box = document.getElementById('settings-auth-status');
       box.hidden = false;
       if (!state.accessToken) { box.className = 'banner banner-warn'; box.textContent = 'Connect Google Drive first.'; return false; }
       try {
-        var resp = await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(COMICSCAN_CONFIG.driveRootFolderId) + '?fields=id,name,mimeType');
+        var resp = await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(state.folderIds.root) + '?fields=id,name,mimeType');
         var meta = await resp.json();
         box.className = 'banner banner-ok'; box.textContent = 'Root folder accessible: "' + meta.name + '" (' + meta.id + ').';
         return true;
       } catch (err) {
+        if (err.status === 404 && autoCreateOn404) {
+          try {
+            var q = encodeURIComponent("name = 'ComicScanArchive (App)' and mimeType = 'application/vnd.google-apps.folder' and trashed = false");
+            var existing = await (await driveFetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name)')).json();
+            var newRootId = (existing.files && existing.files.length > 0)
+              ? existing.files[0].id
+              : await createFolder('ComicScanArchive (App)', null);
+            state.folderIds.root = newRootId;
+            state.folderIds.beano = null; state.folderIds.dandy = null; state.folderIds.other = null;
+            state.folderIds.system = null; state.folderIds.ref = null;
+            state.fileIds.index = null; state.fileIds.audit = null; state.fileIds.ref = null;
+            localStorage.setItem(STORAGE_KEYS.linkedRootId, newRootId);
+            updateConfigDisplay();
+            box.className = 'banner banner-ok';
+            box.textContent = 'Existing folder ID returned 404 under drive.file; linked app-owned root "' + newRootId + '".';
+            return true;
+          } catch (createErr) {
+            box.className = 'banner banner-err';
+            box.textContent = 'Failed to create app-owned root: ' + createErr.message;
+            return false;
+          }
+        }
         box.className = 'banner banner-err';
-        box.textContent = 'Root folder test failed (' + err.message + '). If created outside ComicScan, drive.file scope may not see it.';
+        box.textContent = 'Root folder test failed (' + err.message + '). Tap "Reset Linked IDs" or reconnect to create an app-owned archive folder.';
         return false;
       }
     }
@@ -1196,19 +1191,17 @@
     async function findOrCreateSubfolder(name, parentId) {
       var q = encodeURIComponent("name = '" + name.split("'").join("\\'") + "' and '" + parentId + "' in parents and mimeType = 'application/vnd.google-apps.folder' and trashed = false");
       var data = await (await driveFetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name)')).json();
-      if (data.files && data.files.length === 1) return data.files[0].id;
-      if (data.files && data.files.length > 1) throw new Error('Duplicate subfolder "' + name + '" found.');
-      var created = await (await driveFetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name: name, mimeType: 'application/vnd.google-apps.folder', parents: [parentId] })
-      })).json();
-      return created.id;
+      if (data.files && data.files.length >= 1) return data.files[0].id;
+      return createFolder(name, parentId);
     }
 
     async function findTextFile(name, parentId) {
-      var q = encodeURIComponent("name = '" + name.split("'").join("\\'") + "' and '" + parentId + "' in parents and trashed = false");
+      var baseName = name.replace(/\.txt$/i, '');
+      var q = encodeURIComponent("(name = '" + name + "' or name = '" + baseName + "') and '" + parentId + "' in parents and trashed = false");
       var data = await (await driveFetch('https://www.googleapis.com/drive/v3/files?q=' + q + '&fields=files(id,name)')).json();
-      return (data.files && data.files.length >= 1) ? data.files[0].id : null;
+      if (!data.files || data.files.length === 0) return null;
+      var exact = data.files.find(function(f) { return f.name === name; });
+      return (exact || data.files[0]).id;
     }
 
     async function uploadMultipartFile(metadata, contentBlobOrText, mimeType) {
@@ -1229,7 +1222,9 @@
     }
 
     async function ensureDriveStructure() {
-      var root = COMICSCAN_CONFIG.driveRootFolderId;
+      var ok = await testRootFolderAccess(true);
+      if (!ok) throw new Error('Unable to access or create ComicScan archive root folder.');
+      var root = state.folderIds.root;
       if (!state.folderIds.beano) state.folderIds.beano = await findOrCreateSubfolder('Beano', root);
       if (!state.folderIds.dandy) state.folderIds.dandy = await findOrCreateSubfolder('Dandy', root);
       if (!state.folderIds.other) state.folderIds.other = await findOrCreateSubfolder('Other Comics', root);
@@ -1391,7 +1386,6 @@
       }
     }
 
-    // v1.3.1 Auto-Crop + ROI Colour + Tesseract.js OCR (CDN WASM, cached by browser)
     let tesseractPromise = null;
     function loadTesseractJs() {
       if (window.Tesseract) return Promise.resolve(window.Tesseract);
@@ -1439,17 +1433,17 @@
       for (var x3 = 0; x3 < sampleW; x3++) { if (colHits[x3] > sampleH * 0.25) { left = x3; break; } }
       for (var x4 = sampleW - 1; x4 >= left; x4--) { if (colHits[x4] > sampleH * 0.25) { right = x4; break; } }
 
-      var rx = Math.max(0, Math.floor((left / sampleW) * w));
-      var ry = Math.max(0, Math.floor((top / sampleH) * h));
-      var rw = Math.max(1, Math.ceil(((right - left + 1) / sampleW) * w));
-      var rh = Math.max(1, Math.ceil(((bottom - top + 1) / sampleH) * h));
-      return { x: rx, y: ry, w: rw, h: rh };
+      return {
+        x: Math.max(0, Math.floor((left / sampleW) * w)),
+        y: Math.max(0, Math.floor((top / sampleH) * h)),
+        w: Math.max(1, Math.ceil(((right - left + 1) / sampleW) * w)),
+        h: Math.max(1, Math.ceil(((bottom - top + 1) / sampleH) * h))
+      };
     }
 
     function parseOcrMetadata(rawText, mastheadHint) {
       var upper = String(rawText || '').toUpperCase().replace(/\s+/g, ' ');
-      var code = mastheadHint || 'UNKNOWN';
-      var name = '';
+      var code = mastheadHint || 'UNKNOWN', name = '';
       if (/BEANO|BASH STREET/.test(upper)) { code = 'BEANO'; name = 'The Beano'; }
       else if (/DANDY|DESPERATE DAN|CORKY/.test(upper)) { code = 'DANDY'; name = 'The Dandy'; }
 
@@ -1487,17 +1481,14 @@
       var statusEl = document.getElementById('rev-ocr-status');
       var rawEl = document.getElementById('rev-ocr-raw');
       var boxEl = document.getElementById('rev-crop-box');
-      if (boxEl && scan._cropBox) {
-        boxEl.textContent = scan._cropBox.x + ',' + scan._cropBox.y + ' ' + scan._cropBox.w + 'x' + scan._cropBox.h;
-      }
+      if (boxEl && scan._cropBox) boxEl.textContent = scan._cropBox.x + ',' + scan._cropBox.y + ' ' + scan._cropBox.w + 'x' + scan._cropBox.h;
       if (statusEl) statusEl.textContent = 'Loading Tesseract…';
       try {
         var T = await loadTesseractJs();
         var roi = document.createElement('canvas');
         var roiY = Math.floor(coverCanvas.height * 0.08);
         var roiH = Math.max(1, Math.floor(coverCanvas.height * 0.34));
-        roi.width = coverCanvas.width;
-        roi.height = roiH;
+        roi.width = coverCanvas.width; roi.height = roiH;
         var rctx = roi.getContext('2d', { willReadFrequently: true });
         rctx.drawImage(coverCanvas, 0, roiY, coverCanvas.width, roiH, 0, 0, roi.width, roi.height);
         var imgData = rctx.getImageData(0, 0, roi.width, roi.height);
@@ -1524,16 +1515,11 @@
           scan.publication_day = parsed.day; scan.publication_month = parsed.month; scan.publication_year = parsed.year;
           scan.publication_date = parsed.iso; scan.date_source = parsed.date_source;
         }
-        if (scan.comic_code !== 'UNKNOWN' && scan.issue_number) {
-          scan.recognition_status = 'REVIEW_REQUIRED';
-        }
-        if (!opts.silentPopulate) {
-          populateReviewScreen(scan, ['Auto-cropped cover + OCR pass completed.'], parsed.issue_number ? 'medium' : 'low');
-        } else if (scan._ocrEvidence) {
-          scan._ocrEvidence = 'OCR: ' + (text ? text.slice(0, 140) : 'no text');
-        }
+        if (scan.comic_code !== 'UNKNOWN' && scan.issue_number) scan.recognition_status = 'REVIEW_REQUIRED';
+        if (!opts.silentPopulate) populateReviewScreen(scan, ['Auto-cropped cover + OCR pass completed.'], parsed.issue_number ? 'medium' : 'low');
       } catch (err) {
-        scan._ocrStatus = 'Unavailable'; if (statusEl) statusEl.textContent = 'OCR unavailable (' + err.message + ')';
+        scan._ocrStatus = 'Unavailable';
+        if (statusEl) statusEl.textContent = 'OCR unavailable (' + err.message + ')';
       }
     }
 
@@ -1563,6 +1549,9 @@
       document.getElementById('btn-cap-retake').onclick = function() { showScreen('screen-home'); };
       document.getElementById('btn-cap-continue').onclick = runDeterministicAnalysis;
       document.getElementById('btn-cancel-analyse').onclick = function() { state.analyseCancelled = true; showScreen('screen-captured'); };
+      document.getElementById('btn-rerun-ocr').onclick = function() {
+        if (state.currentScan && state.currentScan._coverCanvas) runOcrOnCroppedHeader(state.currentScan._coverCanvas, state.currentScan);
+      };
       ['rev-pub-day', 'rev-pub-month', 'rev-pub-year'].forEach(function(id) { document.getElementById(id).addEventListener('input', updateDerivedDatePreview); });
       document.getElementById('btn-rev-confirm').onclick = function() { checkDuplicatesAndProceed(false); };
       document.getElementById('btn-rev-unid').onclick = function() { checkDuplicatesAndProceed(true); };
@@ -1598,7 +1587,16 @@
       document.getElementById('btn-saving-home').onclick = function() { showScreen('screen-home'); };
       document.getElementById('btn-scan-next').onclick = function() { showScreen('screen-home'); };
       document.getElementById('btn-google-signin').onclick = signInGoogle;
-      document.getElementById('btn-test-folder').onclick = testRootFolderAccess;
+      document.getElementById('btn-test-folder').onclick = function() { testRootFolderAccess(true); };
+      document.getElementById('btn-reset-drive-ids').onclick = function() {
+        localStorage.removeItem(STORAGE_KEYS.linkedRootId);
+        state.folderIds = { root: COMICSCAN_CONFIG.driveRootFolderId, beano: null, dandy: null, other: null, system: null, ref: null };
+        state.fileIds = { index: null, audit: null, ref: null };
+        updateConfigDisplay();
+        var box = document.getElementById('settings-auth-status');
+        box.hidden = false; box.className = 'banner banner-warn';
+        box.textContent = 'Reset to default configured root ID. Tap "Test / Link Archive Root" to verify or create an app-owned root.';
+      };
       document.getElementById('toggle-demo-mode').onchange = function(e) { state.demoMode = e.target.checked; updateConnectionPill(); };
       document.getElementById('btn-import-ref').onclick = function() { document.getElementById('input-ref-tsv').click(); };
       document.getElementById('input-ref-tsv').onchange = async function(e) {
@@ -1630,14 +1628,9 @@
     }
 
     (async function init() {
-      document.getElementById('cfg-client-id').textContent = COMICSCAN_CONFIG.oauthClientId;
-      document.getElementById('cfg-root-id').textContent = COMICSCAN_CONFIG.driveRootFolderId;
-      document.getElementById('cfg-origin').textContent = COMICSCAN_CONFIG.oauthAuthorisedOrigin;
-      document.getElementById('cfg-current-origin').textContent = window.location.origin;
+      updateConfigDisplay();
       document.getElementById('ref-count').textContent = String(state.referenceRows.length);
       wireEvents();
-      var rerunBtn = document.getElementById('btn-rerun-ocr');
-      if (rerunBtn) rerunBtn.onclick = function() { if (state.currentScan && state.currentScan._coverCanvas) runOcrOnCroppedHeader(state.currentScan._coverCanvas, state.currentScan); };
       updateConnectionPill();
       state.db = await openRecoveryDb();
       await refreshRecoveryIndicator();
