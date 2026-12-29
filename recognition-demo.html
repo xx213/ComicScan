@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>ComicScan Recognition Test</title>
+
+    <style>
+        :root {
+            font: 16px system-ui;
+            color: #1e242b;
+            background: #f6f2e9;
+        }
+
+        body {
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 1rem;
+        }
+
+        .card {
+            background: white;
+            border: 2px solid #2a313a;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+
+        .preview {
+            margin-top: 1rem;
+        }
+
+        canvas {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        pre {
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            background: #f3f0e9;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        a {
+            color: #9e1a27;
+            font-weight: 700;
+        }
+
+        .error {
+            color: #b42318;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>ComicScan Recognition Test</h1>
+
+    <p>
+        Experimental deterministic Beano masthead detection.
+        Multi-scale search across the upper 42% of the cover.
+        Issue number and date recognition are not yet implemented.
+    </p>
+
+    <p>
+        <a href="./index.html">← Back to ComicScan</a>
+    </p>
+
+    <section class="card">
+
+        <div>
+            <label for="cover">Choose a cover image</label>
+            <br>
+            <input id="cover"
+                   type="file"
+                   accept="image/jpeg,image/png,image/webp">
+        </div>
+
+        <p id="status" aria-live="polite">
+            Choose an upright cover image.
+        </p>
+
+        <div class="preview">
+            <canvas id="preview" hidden></canvas>
+        </div>
+
+        <h2>Recognition results</h2>
+
+        <pre id="result">No image analysed.</pre>
+
+    </section>
+
+    <script type="module">
+
+                import { analyse } from './src/recognition/client.js';
+
+                // Retrieve elements
+                const input = document.getElementById('cover');
+                const canvas = document.getElementById('preview');
+                const status = document.getElementById('status');
+                const output = document.getElementById('result');
+
+                // Initial presence check
+                if (!input || !canvas || !status || !output) {
+                    throw new Error('Required HTML elements missing.');
+                }
+
+                // TypeScript type guards (narrow HTMLElement -> HTMLInputElement, HTMLCanvasElement, HTMLPreElement)
+                if (!(input instanceof HTMLInputElement)) {
+                    throw new Error('Element #cover is not an HTMLInputElement.');
+                }
+
+                if (!(canvas instanceof HTMLCanvasElement)) {
+                    throw new Error('Element #preview is not an HTMLCanvasElement.');
+                }
+
+                if (!(output instanceof HTMLPreElement)) {
+                    throw new Error('Element #result is not an HTMLPreElement.');
+                }
+
+                const ctx = canvas.getContext('2d');
+
+                if (!ctx) {
+                    throw new Error('Unable to initialise canvas context.');
+                }
+
+                // Handle image selection.
+
+                input.addEventListener('change', async () => {
+
+                    const file = input.files?.[0];
+
+                    if (!file) return;
+
+                    status.textContent = 'Loading image...';
+                    status.classList.remove('error');
+
+                    output.textContent = '';
+
+                    /** @type {ImageBitmap | undefined} */
+                    let bitmap;
+
+                    try {
+
+                        bitmap = await createImageBitmap(file);
+
+                        // Resize large images for browser performance.
+
+                        const scale = Math.min(
+                            1,
+                            1200 / Math.max(bitmap.width, bitmap.height)
+                        );
+
+                        canvas.width = Math.round(bitmap.width * scale);
+                        canvas.height = Math.round(bitmap.height * scale);
+
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                        ctx.drawImage(
+                            bitmap,
+                            0,
+                            0,
+                            canvas.width,
+                            canvas.height
+                        );
+
+                        canvas.hidden = false;
+
+                        bitmap.close();
+                        bitmap = undefined;
+
+                        status.textContent = 'Analysing cover...';
+
+                        // Run recognition engine.
+
+                        const result = await analyse(file);
+
+                        // Draw the best masthead candidate.
+
+                        const box = result.evidence?.masthead?.box;
+
+                        if (box) {
+
+                            const [x, y, w, h] = box;
+
+                            ctx.save();
+
+                            ctx.strokeStyle =
+                                result.evidence.confirmed
+                                    ? '#159447'
+                                    : '#e07800';
+
+                            ctx.lineWidth = Math.max(2, canvas.width / 250);
+
+                            ctx.setLineDash([8, 5]);
+
+                            ctx.strokeRect(
+                                x * canvas.width,
+                                y * canvas.height,
+                                w * canvas.width,
+                                h * canvas.height
+                            );
+
+                            ctx.restore();
+                        }
+
+                        // Display complete recognition result.
+
+                        output.textContent = JSON.stringify(
+                            result,
+                            null,
+                            2
+                        );
+
+                        status.textContent =
+                            result.evidence.confirmed
+                                ? 'Candidate detected — manual review required.'
+                                : 'No confident match. Best candidate displayed for inspection.';
+
+                    } catch (error) {
+
+                        status.textContent = 'Recognition failed.';
+                        status.classList.add('error');
+
+                        output.textContent = String(error);
+
+                    } finally {
+
+                        bitmap?.close();
+
+                    }
+
+                });
+
+    </script>
+
+</body>
+</html>

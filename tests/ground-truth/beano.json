@@ -1,0 +1,601 @@
+{
+  "schema_version": 1,
+  "bbox_format": "x,y,width,height; origin top left",
+  "annotation_status": "provisional manually estimated boxes and visual transcriptions; not independently verified",
+  "images": [
+    {
+      "file": "model-data/Beano/1030778.jpg",
+      "width": 400,
+      "height": 585,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            18,
+            64,
+            357,
+            100
+          ],
+          "normalized_bbox": [
+            0.045,
+            0.109402,
+            0.8925,
+            0.17094
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 1974,
+          "bbox": [
+            23,
+            168,
+            43,
+            13
+          ],
+          "normalized_bbox": [
+            0.0575,
+            0.287179,
+            0.1075,
+            0.022222
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1980-05-17",
+          "bbox": [
+            66,
+            168,
+            73,
+            13
+          ],
+          "normalized_bbox": [
+            0.165,
+            0.287179,
+            0.1825,
+            0.022222
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1030837.jpg",
+      "width": 400,
+      "height": 572,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            18,
+            57,
+            350,
+            101
+          ],
+          "normalized_bbox": [
+            0.045,
+            0.09965,
+            0.875,
+            0.176573
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 1981,
+          "bbox": [
+            30,
+            159,
+            45,
+            13
+          ],
+          "normalized_bbox": [
+            0.075,
+            0.277972,
+            0.1125,
+            0.022727
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1980-07-05",
+          "bbox": [
+            75,
+            159,
+            69,
+            13
+          ],
+          "normalized_bbox": [
+            0.1875,
+            0.277972,
+            0.1725,
+            0.022727
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1034711.jpg",
+      "width": 400,
+      "height": 571,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            28,
+            50,
+            340,
+            97
+          ],
+          "normalized_bbox": [
+            0.07,
+            0.087566,
+            0.85,
+            0.169877
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 2272,
+          "bbox": [
+            35,
+            151,
+            41,
+            11
+          ],
+          "normalized_bbox": [
+            0.0875,
+            0.264448,
+            0.1025,
+            0.019264
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1986-02-01",
+          "bbox": [
+            76,
+            151,
+            65,
+            11
+          ],
+          "normalized_bbox": [
+            0.19,
+            0.264448,
+            0.1625,
+            0.019264
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1034818.jpg",
+      "width": 400,
+      "height": 529,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            25,
+            37,
+            368,
+            107
+          ],
+          "normalized_bbox": [
+            0.0625,
+            0.069943,
+            0.92,
+            0.202268
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 2693,
+          "bbox": [
+            49,
+            147,
+            30,
+            12
+          ],
+          "normalized_bbox": [
+            0.1225,
+            0.277883,
+            0.075,
+            0.022684
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1994-02-26",
+          "bbox": [
+            79,
+            147,
+            69,
+            12
+          ],
+          "normalized_bbox": [
+            0.1975,
+            0.277883,
+            0.1725,
+            0.022684
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1034887.jpg",
+      "width": 400,
+      "height": 529,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            17,
+            37,
+            369,
+            107
+          ],
+          "normalized_bbox": [
+            0.0425,
+            0.069943,
+            0.9225,
+            0.202268
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 2741,
+          "bbox": [
+            30,
+            147,
+            32,
+            12
+          ],
+          "normalized_bbox": [
+            0.075,
+            0.277883,
+            0.08,
+            0.022684
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1995-01-28",
+          "bbox": [
+            62,
+            147,
+            65,
+            12
+          ],
+          "normalized_bbox": [
+            0.155,
+            0.277883,
+            0.1625,
+            0.022684
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1042043.jpg",
+      "width": 400,
+      "height": 519,
+      "layout": "B",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            20,
+            50,
+            363,
+            116
+          ],
+          "normalized_bbox": [
+            0.05,
+            0.096339,
+            0.9075,
+            0.223507
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 3181,
+          "bbox": [
+            102,
+            160,
+            33,
+            10
+          ],
+          "normalized_bbox": [
+            0.255,
+            0.308285,
+            0.0825,
+            0.019268
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "2003-07-05",
+          "bbox": [
+            135,
+            160,
+            56,
+            10
+          ],
+          "normalized_bbox": [
+            0.3375,
+            0.308285,
+            0.14,
+            0.019268
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1181852.jpg",
+      "width": 400,
+      "height": 570,
+      "layout": "C",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            78,
+            84,
+            282,
+            98
+          ],
+          "normalized_bbox": [
+            0.195,
+            0.147368,
+            0.705,
+            0.17193
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": null,
+          "bbox": [
+            258,
+            85,
+            25,
+            9
+          ],
+          "normalized_bbox": [
+            0.645,
+            0.149123,
+            0.0625,
+            0.015789
+          ],
+          "status": "unresolved_text"
+        },
+        "date": {
+          "value": null,
+          "bbox": [
+            283,
+            85,
+            46,
+            9
+          ],
+          "normalized_bbox": [
+            0.7075,
+            0.149123,
+            0.115,
+            0.015789
+          ],
+          "status": "unresolved_text"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/1960-1.jpg",
+      "width": 420,
+      "height": 606,
+      "layout": "A",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            13,
+            49,
+            383,
+            109
+          ],
+          "normalized_bbox": [
+            0.030952,
+            0.080858,
+            0.911905,
+            0.179868
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 1960,
+          "bbox": [
+            18,
+            164,
+            52,
+            15
+          ],
+          "normalized_bbox": [
+            0.042857,
+            0.270627,
+            0.12381,
+            0.024752
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1980-02-09",
+          "bbox": [
+            70,
+            164,
+            68,
+            15
+          ],
+          "normalized_bbox": [
+            0.166667,
+            0.270627,
+            0.161905,
+            0.024752
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/992622.jpg",
+      "width": 400,
+      "height": 517,
+      "layout": "D",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            7,
+            38,
+            386,
+            123
+          ],
+          "normalized_bbox": [
+            0.0175,
+            0.073501,
+            0.965,
+            0.237911
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 3025,
+          "bbox": [
+            244,
+            173,
+            38,
+            11
+          ],
+          "normalized_bbox": [
+            0.61,
+            0.334623,
+            0.095,
+            0.021277
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "2000-07-08",
+          "bbox": [
+            282,
+            173,
+            45,
+            11
+          ],
+          "normalized_bbox": [
+            0.705,
+            0.334623,
+            0.1125,
+            0.021277
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/993039.jpg",
+      "width": 400,
+      "height": 534,
+      "layout": "E",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            5,
+            38,
+            387,
+            124
+          ],
+          "normalized_bbox": [
+            0.0125,
+            0.071161,
+            0.9675,
+            0.23221
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": null,
+          "bbox": null,
+          "status": "not_visible_in_header"
+        },
+        "date": {
+          "value": null,
+          "bbox": null,
+          "status": "not_visible_in_header"
+        }
+      }
+    },
+    {
+      "file": "model-data/Beano/994217.jpg",
+      "width": 400,
+      "height": 523,
+      "layout": "B",
+      "fields": {
+        "masthead": {
+          "value": "The Beano",
+          "bbox": [
+            9,
+            44,
+            383,
+            121
+          ],
+          "normalized_bbox": [
+            0.0225,
+            0.08413,
+            0.9575,
+            0.231358
+          ],
+          "status": "provisional_visual"
+        },
+        "issue": {
+          "value": 2989,
+          "bbox": [
+            177,
+            171,
+            36,
+            12
+          ],
+          "normalized_bbox": [
+            0.4425,
+            0.32696,
+            0.09,
+            0.022945
+          ],
+          "status": "provisional_visual"
+        },
+        "date": {
+          "value": "1999-10-30",
+          "bbox": [
+            213,
+            171,
+            73,
+            12
+          ],
+          "normalized_bbox": [
+            0.5325,
+            0.32696,
+            0.1825,
+            0.022945
+          ],
+          "status": "provisional_visual"
+        }
+      }
+    }
+  ]
+}

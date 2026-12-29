@@ -215,39 +215,57 @@
 
     <!-- SCREEN: HOME -->
     <section id="screen-home" class="screen active" aria-labelledby="home-heading">
-      <div class="card">
-        <h1 id="home-heading">Catalogue a British Comic</h1>
-        <p class="muted" style="margin-top:0;">
-          Take one clear photograph of a front cover (initially <em>The Beano</em> and <em>The Dandy</em>). Auto-crop and masthead checks run locally; optional Tesseract.js WASM OCR loads from CDN on first scan.
-        </p>
+        <div class="card">
+            <h1 id="home-heading">Catalogue a British Comic</h1>
+            <p class="muted" style="margin-top:0;">
+                Take one clear photograph of a front cover (initially <em>The Beano</em> and <em>The Dandy</em>). Auto-crop and masthead checks run locally; optional Tesseract.js WASM OCR loads from CDN on first scan.
+            </p>
 
-        <div id="home-recovery-alert" class="banner banner-warn" hidden>
-          <strong>Pending saves found:</strong> <span id="home-recovery-count">0</span> scan(s) need recovery.
-          <div style="margin-top:0.5rem;">
-            <button type="button" id="btn-open-recovery" class="btn btn-secondary btn-sm">Open Recovery</button>
-          </div>
+            <div id="home-recovery-alert" class="banner banner-warn" hidden>
+                <strong>Pending saves found:</strong> <span id="home-recovery-count">0</span> scan(s) need recovery.
+                <div style="margin-top:0.5rem;">
+                    <button type="button" id="btn-open-recovery" class="btn btn-secondary btn-sm">Open Recovery</button>
+                </div>
+            </div>
+
+            <div class="btn-row" style="margin-top:0.85rem;">
+                <input id="input-camera" class="file-input-hidden" type="file" accept="image/*" capture="environment">
+                <button type="button" id="btn-scan-camera" class="btn btn-primary">Scan Comic (Camera)</button>
+
+                <input id="input-file" class="file-input-hidden" type="file" accept="image/*">
+                <button type="button" id="btn-choose-file" class="btn btn-secondary">Choose Existing Photo</button>
+
+                <div class="btn-row horizontal">
+                    <button type="button" id="btn-open-settings" class="btn btn-neutral">Settings &amp; Drive</button>
+                    <button type="button" id="btn-home-recovery" class="btn btn-neutral">Recovery Queue</button>
+                </div>
+            </div>
         </div>
 
-        <div class="btn-row" style="margin-top:0.85rem;">
-          <input id="input-camera" class="file-input-hidden" type="file" accept="image/*" capture="environment">
-          <button type="button" id="btn-scan-camera" class="btn btn-primary">Scan Comic (Camera)</button>
-
-          <input id="input-file" class="file-input-hidden" type="file" accept="image/*">
-          <button type="button" id="btn-choose-file" class="btn btn-secondary">Choose Existing Photo</button>
-
-          <div class="btn-row horizontal">
-            <button type="button" id="btn-open-settings" class="btn btn-neutral">Settings &amp; Drive</button>
-            <button type="button" id="btn-home-recovery" class="btn btn-neutral">Recovery Queue</button>
-          </div>
+        <div class="card">
+            <h2>Recent Scans</h2>
+            <div id="recent-scans-list">
+                <p class="muted" style="margin:0;">No scans recorded in this session yet.</p>
+            </div>
         </div>
-      </div>
 
-      <div class="card">
-        <h2>Recent Scans</h2>
-        <div id="recent-scans-list">
-          <p class="muted" style="margin:0;">No scans recorded in this session yet.</p>
+
+        <div class="card">
+            <h2>Recognition Lab</h2>
+
+            <p class="muted">
+                Test the experimental deterministic cover-recognition
+                engine separately from the main scanning workflow.
+            </p>
+
+            <a class="btn btn-neutral"
+               href="./recognition-demo.html">
+                Open Recognition Test
+            </a>
         </div>
-      </div>
+
+
+
     </section>
 
     <!-- SCREEN: CAPTURED -->
