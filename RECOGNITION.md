@@ -1,6 +1,58 @@
-# ComicScan recognition prototype
-Upload these files at the repository root on a feature branch. Existing index.html is intentionally untouched. Open recognition-demo.html on a static server (python3 -m http.server 8000) or GitHub Pages after deployment. No dependencies or backend. Run npm test with Node 22.
 
-The browser client sends the image to a module Web Worker; the worker samples grayscale regions and uses normalized correlation against 11 provisional masthead templates. No issue labels or filenames are used at runtime. Threshold 0.65 and search offsets are experimental, not calibrated. Input must be upright and tightly cropped; no perspective correction yet. Templates are derived from the same sample set, so exact-template tests do not establish generalization. Ground truth is provisional. No automated issue/date recognition, catalogue validation, Dandy support or production integration yet.
+# ComicScan Recognition Prototype — Update 2
 
-Integration: import {analyse} from './src/recognition/client.js' in a module script; await analyse(file) with the cropped image Blob; map title and evidence into the existing review flow, leaving issue/date manual. Preserve original image bytes and Drive workflow. Do not remove existing OCR until replacement is validated. Single-file bundling and full UI regression testing remain future work. The demo is separate so the live application is unaffected.
+## Changes
+
+- Multi-scale masthead search.
+- Searches across the upper 42% of the cover.
+- Contrast-normalised gradient matching.
+- Secondary luminance correlation.
+- Retains best candidate below confidence threshold.
+- Separates candidate layout from confirmed layout.
+- Displays candidate bounding box in recognition demo.
+
+## Recognition engine
+
+src/recognition/engine.js
+
+Main image-processing and candidate-scoring implementation.
+
+src/recognition/worker.js
+
+Background processing.
+
+src/recognition/client.js
+
+Public interface.
+
+src/recognition/beano-profile.js
+
+Publication-specific reference templates.
+
+## Main application integration
+
+Use index-link.patch or insert the Recognition Lab card into
+the #screen-home section of index.html.
+
+Keep existing scanning and Google Drive functionality unchanged.
+
+## Testing
+
+npm test
+
+python -m http.server 8000
+
+Open:
+
+http://localhost:8000/recognition-demo.html
+
+## Limitations
+
+This remains an experimental masthead detector.
+
+Issue number OCR, date OCR, perspective correction and
+independent validation are not complete.
+
+The confidence threshold is provisional.
+
+Human review remains required.
