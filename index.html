@@ -1221,3 +1221,427 @@
       ], { type: 'multipart/related; boundary=' + boundary });
       return (await driveFetch('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,webViewLink', { method: 'POST', body: body })).json();
     }
+
+    async function updateTextFile(fileId, textContent) {
+      return (await driveFetch('https://www.googleapis.com/upload/drive/v3/files/' + encodeURIComponent(fileId) + '?uploadType=media', {
+        method: 'PATCH', headers: { 'Content-Type': 'text/plain; charset=UTF-8' }, body: textContent
+      })).json();
+    }
+
+    async function ensureDriveStructure() {
+      var root = COMICSCAN_CONFIG.driveRootFolderId;
+      if (!state.folderIds.beano) state.folderIds.beano = await findOrCreateSubfolder('Beano', root);
+      if (!state.folderIds.dandy) state.folderIds.dandy = await findOrCreateSubfolder('Dandy', root);
+      if (!state.folderIds.other) state.folderIds.other = await findOrCreateSubfolder('Other Comics', root);
+      if (!state.folderIds.system) state.folderIds.system = await findOrCreateSubfolder('System', root);
+      if (!state.folderIds.ref) state.folderIds.ref = await findOrCreateSubfolder('Reference Data', root);
+      if (!state.fileIds.index) state.fileIds.index = await findTextFile('comic_index.txt', state.folderIds.system);
+      if (!state.fileIds.audit) state.fileIds.audit = await findTextFile('audit_log.txt', state.folderIds.system);
+      if (!state.fileIds.ref) state.fileIds.ref = await findTextFile('issue_reference.txt', state.folderIds.ref);
+    }
+
+    async function startSaveWorkflow(scan) {
+      if (state.saveInFlight) return;
+      state.saveInFlight = true;
+      showScreen('screen-saving');
+      document.getElementById('saving-filename').textContent = scan.filename || 'pending';
+      document.getElementById('saving-error-box').hidden = true;
+      document.getElementById('saving-actions').hidden = true;
+
+      var listEl = document.getElementById('save-steps-list');
+      clearEl(listEl);
+      var icons = SAVE_STAGES.map(function(st) {
+        var li = document.createElement('li');
+        var ic = document.createElement('span'); ic.className = 'step-icon'; ic.textContent = '·';
+        var tx = document.createElement('span'); tx.textContent = st;
+        li.appendChild(ic); li.appendChild(tx); listEl.appendChild(li);
+        return ic;
+      });
+      var markStage = function(name, failed) {
+        var idx = SAVE_STAGES.indexOf(name);
+        icons.forEach(function(ic, i) {
+          if (i < idx) { ic.className = 'step-icon done'; ic.textContent = '✓'; }
+          else if (i === idx) { ic.className = 'step-icon ' + (failed ? 'fail' : 'active'); ic.textContent = failed ? '!' : '…'; }
+          else { ic.className = 'step-icon'; ic.textContent = '·'; }
+        });
+      };
+
+      try {
+        await savePendingScan(scan);
+        if (!state.demoMode && !state.accessToken) throw new Error('Not signed in to Google Drive. Connect in Settings or enable Demo Mode.');
+
+        var recordObj = {
+          schema_version: COMICSCAN_CONFIG.schemaVersion, record_id: scan.record_id, scan_id: scan.scan_id,
+          issue_key: scan.issue_key, physical_copy_id: scan.physical_copy_id, copy_number: String(scan.copy_number || 1),
+          copy_relationship: scan.copy_relationship, comic_code: scan.comic_code, comic_name: scan.comic_name,
+          comic_type: scan.comic_type, issue_number: scan.issue_number, publication_day: scan.publication_day,
+          publication_month: scan.publication_month, publication_year: scan.publication_year,
+          publication_date: scan.publication_date, date_source: scan.date_source, filename: scan.filename,
+          mime_type: scan.mime_type, file_size_bytes: scan.file_size_bytes, width_px: scan.width_px,
+          height_px: scan.height_px, sha256: scan.sha256, captured_at_utc: scan.captured_at_utc,
+          saved_at_utc: nowUtcIso(), recognition_method: scan.recognition_method,
+          recognition_status: scan.recognition_status, reference_record_id: scan.reference_record_id,
+          drive_file_id: scan.drive_file_id, drive_folder_id: scan.drive_folder_id,
+          duplicate_kind: scan.duplicate_kind, duplicate_of_record_id: scan.duplicate_of_record_id,
+          record_status: 'ACTIVE', notes: scan.notes
+        };
+
+        if (!scan.drive_file_id) {
+          scan.stage = 'IMAGE_UPLOADING'; markStage('IMAGE_UPLOADING');
+          appendAuditEvent(scan.scan_id, 'UPLOAD_STARTED', 'OK', { filename: scan.filename }, scan.record_id);
+          await savePendingScan(scan);
+          if (state.demoMode) {
+            await new Promise(function(r) { setTimeout(r, 200); });
+            scan.drive_file_id = 'DEMO_' + scan.scan_id.slice(0, 12);
+            scan.drive_folder_id = 'DEMO_FOLDER';
+          } else {
+            await ensureDriveStructure();
+            var targetFolder = scan.comic_code === 'BEANO' ? state.folderIds.beano
+              : scan.comic_code === 'DANDY' ? state.folderIds.dandy : state.folderIds.other;
+            scan.drive_folder_id = targetFolder;
+            var up = await uploadMultipartFile(
+              { name: scan.filename, parents: [targetFolder], appProperties: { comicscan_scan_id: scan.scan_id } },
+              scan.blob, scan.mime_type
+            );
+            scan.drive_file_id = up.id; scan.webViewLink = up.webViewLink || null;
+          }
+          recordObj.drive_file_id = scan.drive_file_id; recordObj.drive_folder_id = scan.drive_folder_id;
+          scan.stage = 'IMAGE_UPLOADED';
+          appendAuditEvent(scan.scan_id, 'UPLOAD_SUCCEEDED', 'OK', { drive_file_id: scan.drive_file_id }, scan.record_id);
+          await savePendingScan(scan);
+        }
+        markStage('IMAGE_UPLOADED');
+
+        scan.stage = 'INDEX_WRITING'; markStage('INDEX_WRITING');
+        if (!state.indexRecords.some(function(r) { return r.record_id === recordObj.record_id; })) state.indexRecords.push(recordObj);
+        var indexTsv = serializeIndexTsv(state.indexRecords);
+        if (state.demoMode) { await new Promise(function(r) { setTimeout(r, 180); }); }
+        else if (state.fileIds.index) { await updateTextFile(state.fileIds.index, indexTsv); }
+        else { state.fileIds.index = (await uploadMultipartFile({ name: 'comic_index.txt', parents: [state.folderIds.system] }, indexTsv, 'text/plain; charset=UTF-8')).id; }
+        scan.stage = 'INDEX_CONFIRMED'; markStage('INDEX_CONFIRMED');
+        appendAuditEvent(scan.scan_id, 'INDEX_UPDATE_SUCCEEDED', 'OK', {}, scan.record_id);
+        await savePendingScan(scan);
+
+        scan.stage = 'AUDIT_WRITING'; markStage('AUDIT_WRITING');
+        appendAuditEvent(scan.scan_id, 'SAVE_COMPLETED', 'OK', { filename: scan.filename }, scan.record_id);
+        var auditJsonl = state.auditEvents.map(function(e) { return JSON.stringify(e); }).join('\n') + '\n';
+        if (state.demoMode) { await new Promise(function(r) { setTimeout(r, 160); }); }
+        else if (state.fileIds.audit) { await updateTextFile(state.fileIds.audit, auditJsonl); }
+        else { state.fileIds.audit = (await uploadMultipartFile({ name: 'audit_log.txt', parents: [state.folderIds.system] }, auditJsonl, 'text/plain; charset=UTF-8')).id; }
+
+        scan.stage = 'COMPLETE'; markStage('COMPLETE');
+        await deletePendingScan(scan.scan_id);
+        await refreshRecoveryIndicator();
+        renderRecentScans();
+
+        document.getElementById('saved-filename').textContent = scan.filename;
+        document.getElementById('saved-issue').textContent = scan.issue_key;
+        document.getElementById('saved-copy').textContent = 'Copy ' + scan.copy_number + ' (' + scan.copy_relationship + ')';
+        document.getElementById('saved-date').textContent = scan.publication_date
+          ? (String(scan.publication_day).padStart(2, '0') + '/' + String(scan.publication_month).padStart(2, '0') + '/' + scan.publication_year + ' (' + scan.publication_date + ')') : 'Unknown';
+        document.getElementById('saved-drive-id').textContent = scan.drive_file_id;
+        document.getElementById('saved-hash').textContent = scan.sha256;
+        var link = document.getElementById('saved-drive-link');
+        if (scan.webViewLink) { link.href = scan.webViewLink; link.hidden = false; } else { link.hidden = true; }
+        showScreen('screen-saved');
+      } catch (err) {
+        markStage(scan.stage || 'LOCAL_READY', true);
+        appendAuditEvent(scan.scan_id, 'SAVE_PARTIAL', 'ERROR', { stage: scan.stage, message: err.message }, scan.record_id);
+        await savePendingScan(scan);
+        await refreshRecoveryIndicator();
+        var errBox = document.getElementById('saving-error-box');
+        errBox.textContent = 'Save paused at ' + scan.stage + ': ' + err.message;
+        errBox.hidden = false;
+        document.getElementById('saving-actions').hidden = false;
+      } finally { state.saveInFlight = false; }
+    }
+
+    function renderRecentScans() {
+      var c = document.getElementById('recent-scans-list');
+      clearEl(c);
+      if (state.indexRecords.length === 0) {
+        var p = document.createElement('p'); p.className = 'muted'; p.style.margin = '0';
+        p.textContent = 'No scans recorded in this session yet.'; c.appendChild(p); return;
+      }
+      var recent = state.indexRecords.slice(-5).reverse();
+      for (var i = 0; i < recent.length; i++) {
+        var r = recent[i];
+        var div = document.createElement('div'); div.className = 'record-item';
+        var t = document.createElement('div'); t.className = 'record-title';
+        t.textContent = (r.comic_name || r.comic_code) + ' ' + (r.issue_number ? '#' + r.issue_number : '(Unidentified)') + ' · Copy ' + (r.copy_number || 1);
+        var s = document.createElement('div'); s.className = 'record-sub';
+        s.textContent = (r.filename || '') + ' · ' + formatUkDateTime(r.saved_at_utc);
+        div.appendChild(t); div.appendChild(s); c.appendChild(div);
+      }
+    }
+
+    async function renderRecoveryScreen() {
+      var list = await refreshRecoveryIndicator();
+      var el = document.getElementById('recovery-list'); clearEl(el);
+      if (list.length === 0) { var p = document.createElement('p'); p.className = 'muted'; p.textContent = 'No pending scans.'; el.appendChild(p); return; }
+      for (var i = 0; i < list.length; i++) {
+        var item = list[i];
+        var div = document.createElement('div'); div.className = 'record-item';
+        var t = document.createElement('div'); t.className = 'record-title'; t.textContent = (item.comic_name || item.comic_code || 'Pending Scan') + ' — Stage: ' + item.stage;
+        var s = document.createElement('div'); s.className = 'record-sub mono'; s.textContent = 'scan_id: ' + item.scan_id;
+        var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'btn btn-primary btn-sm';
+        btn.style.marginTop = '0.45rem'; btn.textContent = 'Retry Missing Steps';
+        btn.onclick = (function(it) { return function() { state.currentScan = it; startSaveWorkflow(it); }; })(item);
+        div.appendChild(t); div.appendChild(s); div.appendChild(btn); el.appendChild(div);
+      }
+    }
+
+    // v1.3.1 Auto-Crop + ROI Colour + Tesseract.js OCR (CDN WASM, cached by browser)
+    let tesseractPromise = null;
+    function loadTesseractJs() {
+      if (window.Tesseract) return Promise.resolve(window.Tesseract);
+      if (tesseractPromise) return tesseractPromise;
+      tesseractPromise = new Promise(function(resolve, reject) {
+        var s = document.createElement('script');
+        s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js';
+        s.async = true;
+        s.onload = function() { window.Tesseract ? resolve(window.Tesseract) : reject(new Error('Tesseract global missing')); };
+        s.onerror = function() { reject(new Error('Failed to load Tesseract.js from CDN')); };
+        document.head.appendChild(s);
+      });
+      return tesseractPromise;
+    }
+
+    function detectCoverBounds(ctx, w, h) {
+      var sampleW = Math.min(w, 480);
+      var sampleH = Math.max(1, Math.round((h / w) * sampleW));
+      var tmp = document.createElement('canvas');
+      tmp.width = sampleW; tmp.height = sampleH;
+      var tctx = tmp.getContext('2d', { willReadFrequently: true });
+      tctx.drawImage(ctx.canvas, 0, 0, sampleW, sampleH);
+      var data = tctx.getImageData(0, 0, sampleW, sampleH).data;
+
+      var borderSum = 0, borderCnt = 0;
+      for (var x = 0; x < sampleW; x++) {
+        var iTop = x * 4, iBot = ((sampleH - 1) * sampleW + x) * 4;
+        borderSum += (data[iTop] + data[iTop+1] + data[iTop+2]) / 3;
+        borderSum += (data[iBot] + data[iBot+1] + data[iBot+2]) / 3;
+        borderCnt += 2;
+      }
+      var thresh = Math.max(45, (borderSum / Math.max(1, borderCnt)) + 35);
+      var rowHits = new Array(sampleH).fill(0);
+      var colHits = new Array(sampleW).fill(0);
+      for (var y = 0; y < sampleH; y++) {
+        for (var x2 = 0; x2 < sampleW; x2++) {
+          var idx = (y * sampleW + x2) * 4;
+          var lum = (data[idx] + data[idx+1] + data[idx+2]) / 3;
+          if (lum > thresh) { rowHits[y]++; colHits[x2]++; }
+        }
+      }
+      var top = 0, bottom = sampleH - 1, left = 0, right = sampleW - 1;
+      for (var y2 = 0; y2 < sampleH; y2++) { if (rowHits[y2] > sampleW * 0.25) { top = y2; break; } }
+      for (var y3 = sampleH - 1; y3 >= top; y3--) { if (rowHits[y3] > sampleW * 0.25) { bottom = y3; break; } }
+      for (var x3 = 0; x3 < sampleW; x3++) { if (colHits[x3] > sampleH * 0.25) { left = x3; break; } }
+      for (var x4 = sampleW - 1; x4 >= left; x4--) { if (colHits[x4] > sampleH * 0.25) { right = x4; break; } }
+
+      var rx = Math.max(0, Math.floor((left / sampleW) * w));
+      var ry = Math.max(0, Math.floor((top / sampleH) * h));
+      var rw = Math.max(1, Math.ceil(((right - left + 1) / sampleW) * w));
+      var rh = Math.max(1, Math.ceil(((bottom - top + 1) / sampleH) * h));
+      return { x: rx, y: ry, w: rw, h: rh };
+    }
+
+    function parseOcrMetadata(rawText, mastheadHint) {
+      var upper = String(rawText || '').toUpperCase().replace(/\s+/g, ' ');
+      var code = mastheadHint || 'UNKNOWN';
+      var name = '';
+      if (/BEANO|BASH STREET/.test(upper)) { code = 'BEANO'; name = 'The Beano'; }
+      else if (/DANDY|DESPERATE DAN|CORKY/.test(upper)) { code = 'DANDY'; name = 'The Dandy'; }
+
+      var issue = null;
+      var mIssue = upper.match(/\b(?:NO\.?|N0\.?|ISSUE|#)\s*([0-9OIL]{3,5})\b/);
+      if (mIssue) {
+        var norm = mIssue[1].replace(/O/g, '0').replace(/[IL]/g, '1');
+        if (/^\d+$/.test(norm)) issue = norm;
+      }
+
+      var months = {
+        JANUARY: 1, JAN: 1, FEBRUARY: 2, FEB: 2, MARCH: 3, MAR: 3,
+        APRIL: 4, APR: 4, MAY: 5, JUNE: 6, JUN: 6, JULY: 7, JUL: 7,
+        AUGUST: 8, AUG: 8, SEPTEMBER: 9, SEPT: 9, SEP: 9,
+        OCTOBER: 10, OCT: 10, NOVEMBER: 11, NOV: 11, DECEMBER: 12, DEC: 12
+      };
+      var d = null, m = null, y = null, iso = null, source = 'unknown';
+      var mNamed = upper.match(/\b(JANUARY|JAN|FEBRUARY|FEB|MARCH|MAR|APRIL|APR|MAY|JUNE|JUN|JULY|JUL|AUGUST|AUG|SEPTEMBER|SEPT|SEP|OCTOBER|OCT|NOVEMBER|NOV|DECEMBER|DEC)\s+(\d{1,2})(?:ST|ND|RD|TH)?[\s,]+(\d{4})\b/);
+      if (mNamed) {
+        m = months[mNamed[1]]; d = Number(mNamed[2]); y = Number(mNamed[3]);
+        var chk = validatePublicationDate(d, m, y);
+        if (chk.valid && chk.iso) { iso = chk.iso; source = 'cover'; }
+      } else {
+        var mNum = upper.match(/\b(\d{1,2})[./-](\d{1,2})[./-](\d{4})\b/);
+        if (mNum) {
+          var chk2 = validatePublicationDate(mNum[1], mNum[2], mNum[3]);
+          if (chk2.valid && chk2.iso) { d = chk2.d; m = chk2.m; y = chk2.y; iso = chk2.iso; source = 'cover'; }
+        }
+      }
+      return { comic_code: code, comic_name: name, issue_number: issue, day: d, month: m, year: y, iso: iso, date_source: source };
+    }
+
+    async function runOcrOnCroppedHeader(coverCanvas, scan, opts) {
+      opts = opts || {};
+      var statusEl = document.getElementById('rev-ocr-status');
+      var rawEl = document.getElementById('rev-ocr-raw');
+      var boxEl = document.getElementById('rev-crop-box');
+      if (boxEl && scan._cropBox) {
+        boxEl.textContent = scan._cropBox.x + ',' + scan._cropBox.y + ' ' + scan._cropBox.w + 'x' + scan._cropBox.h;
+      }
+      if (statusEl) statusEl.textContent = 'Loading Tesseract…';
+      try {
+        var T = await loadTesseractJs();
+        var roi = document.createElement('canvas');
+        var roiY = Math.floor(coverCanvas.height * 0.08);
+        var roiH = Math.max(1, Math.floor(coverCanvas.height * 0.34));
+        roi.width = coverCanvas.width;
+        roi.height = roiH;
+        var rctx = roi.getContext('2d', { willReadFrequently: true });
+        rctx.drawImage(coverCanvas, 0, roiY, coverCanvas.width, roiH, 0, 0, roi.width, roi.height);
+        var imgData = rctx.getImageData(0, 0, roi.width, roi.height);
+        var px = imgData.data;
+        for (var i = 0; i < px.length; i += 4) {
+          var lum = 0.299 * px[i] + 0.587 * px[i+1] + 0.114 * px[i+2];
+          var hi = lum > 135 ? 255 : (lum < 75 ? 0 : lum);
+          px[i] = px[i+1] = px[i+2] = hi;
+        }
+        rctx.putImageData(imgData, 0, 0);
+
+        if (statusEl) statusEl.textContent = 'Recognising text…';
+        var res = await T.recognize(roi.toDataURL('image/png'), 'eng', { logger: function() {} });
+        var text = (res && res.data && res.data.text) ? res.data.text.trim() : '';
+        scan._ocrText = text;
+        if (rawEl) rawEl.textContent = text || '(no text detected)';
+        scan._ocrStatus = 'Done'; if (statusEl) statusEl.textContent = 'Done';
+
+        var hint = scan.comic_code !== 'UNKNOWN' ? scan.comic_code : null;
+        var parsed = parseOcrMetadata(text, hint);
+        if (parsed.comic_code !== 'UNKNOWN') { scan.comic_code = parsed.comic_code; scan.comic_name = parsed.comic_name || scan.comic_name; }
+        if (parsed.issue_number) { scan.issue_number = parsed.issue_number; scan.raw_issue_candidate = parsed.issue_number; }
+        if (parsed.iso) {
+          scan.publication_day = parsed.day; scan.publication_month = parsed.month; scan.publication_year = parsed.year;
+          scan.publication_date = parsed.iso; scan.date_source = parsed.date_source;
+        }
+        if (scan.comic_code !== 'UNKNOWN' && scan.issue_number) {
+          scan.recognition_status = 'REVIEW_REQUIRED';
+        }
+        if (!opts.silentPopulate) {
+          populateReviewScreen(scan, ['Auto-cropped cover + OCR pass completed.'], parsed.issue_number ? 'medium' : 'low');
+        } else if (scan._ocrEvidence) {
+          scan._ocrEvidence = 'OCR: ' + (text ? text.slice(0, 140) : 'no text');
+        }
+      } catch (err) {
+        scan._ocrStatus = 'Unavailable'; if (statusEl) statusEl.textContent = 'OCR unavailable (' + err.message + ')';
+      }
+    }
+
+    function wireEvents() {
+      document.getElementById('btn-scan-camera').onclick = function() { document.getElementById('input-camera').click(); };
+      document.getElementById('btn-choose-file').onclick = function() { document.getElementById('input-file').click(); };
+      document.getElementById('input-camera').onchange = function(e) { handleFileSelected(e.target.files[0]); e.target.value = ''; };
+      document.getElementById('input-file').onchange = function(e) { handleFileSelected(e.target.files[0]); e.target.value = ''; };
+      document.getElementById('btn-header-status').onclick = function() { showScreen('screen-settings'); };
+      document.getElementById('btn-open-settings').onclick = function() { showScreen('screen-settings'); };
+      document.getElementById('btn-settings-back').onclick = function() { showScreen('screen-home'); };
+      document.getElementById('btn-open-recovery').onclick = async function() { await renderRecoveryScreen(); showScreen('screen-recovery'); };
+      document.getElementById('btn-home-recovery').onclick = async function() { await renderRecoveryScreen(); showScreen('screen-recovery'); };
+      document.getElementById('btn-recovery-back').onclick = function() { showScreen('screen-home'); };
+      document.getElementById('btn-rotate-left').onclick = function() {
+        if (!state.currentScan) return;
+        state.currentScan.rotationDeg -= 90;
+        document.getElementById('captured-preview-img').style.transform = 'rotate(' + state.currentScan.rotationDeg + 'deg)';
+        document.getElementById('cap-rot').textContent = (((state.currentScan.rotationDeg % 360) + 360) % 360) + '° (original untouched)';
+      };
+      document.getElementById('btn-rotate-right').onclick = function() {
+        if (!state.currentScan) return;
+        state.currentScan.rotationDeg += 90;
+        document.getElementById('captured-preview-img').style.transform = 'rotate(' + state.currentScan.rotationDeg + 'deg)';
+        document.getElementById('cap-rot').textContent = (((state.currentScan.rotationDeg % 360) + 360) % 360) + '° (original untouched)';
+      };
+      document.getElementById('btn-cap-retake').onclick = function() { showScreen('screen-home'); };
+      document.getElementById('btn-cap-continue').onclick = runDeterministicAnalysis;
+      document.getElementById('btn-cancel-analyse').onclick = function() { state.analyseCancelled = true; showScreen('screen-captured'); };
+      ['rev-pub-day', 'rev-pub-month', 'rev-pub-year'].forEach(function(id) { document.getElementById(id).addEventListener('input', updateDerivedDatePreview); });
+      document.getElementById('btn-rev-confirm').onclick = function() { checkDuplicatesAndProceed(false); };
+      document.getElementById('btn-rev-unid').onclick = function() { checkDuplicatesAndProceed(true); };
+      document.getElementById('btn-rev-retake').onclick = function() { showScreen('screen-home'); };
+      document.querySelectorAll('input[name="copy-rel"]').forEach(function(r) {
+        r.addEventListener('change', function() {
+          document.querySelectorAll('.radio-card').forEach(function(c) { c.classList.remove('selected'); });
+          r.closest('.radio-card').classList.add('selected');
+        });
+      });
+      document.getElementById('btn-dup-cancel').onclick = function() { showScreen('screen-review'); };
+      document.getElementById('btn-dup-save').onclick = function() {
+        var scan = state.currentScan;
+        var selected = document.querySelector('input[name="copy-rel"]:checked').value;
+        var matches = scan._dupMatches || [];
+        scan.copy_relationship = selected;
+        if (selected === 'another_physical_copy') {
+          scan.copy_number = matches.reduce(function(mx, m) { return Math.max(mx, Number(m.copy_number) || 1); }, 0) + 1;
+          scan.physical_copy_id = makeUuid();
+          scan.filename = buildFilename(scan, scan.copy_number, 'another_physical_copy', 0);
+        } else if (selected === 'rescan') {
+          var target = matches[0] || {};
+          scan.copy_number = Number(target.copy_number) || 1;
+          scan.physical_copy_id = target.physical_copy_id || makeUuid();
+          scan.filename = buildFilename(scan, scan.copy_number, 'rescan', matches.filter(function(m) { return m.physical_copy_id === scan.physical_copy_id; }).length + 1);
+        } else {
+          scan.copy_number = null; scan.physical_copy_id = null;
+          scan.filename = buildFilename(scan, null, 'unknown', 0);
+        }
+        startSaveWorkflow(scan);
+      };
+      document.getElementById('btn-saving-retry').onclick = function() { if (state.currentScan) startSaveWorkflow(state.currentScan); };
+      document.getElementById('btn-saving-home').onclick = function() { showScreen('screen-home'); };
+      document.getElementById('btn-scan-next').onclick = function() { showScreen('screen-home'); };
+      document.getElementById('btn-google-signin').onclick = signInGoogle;
+      document.getElementById('btn-test-folder').onclick = testRootFolderAccess;
+      document.getElementById('toggle-demo-mode').onchange = function(e) { state.demoMode = e.target.checked; updateConnectionPill(); };
+      document.getElementById('btn-import-ref').onclick = function() { document.getElementById('input-ref-tsv').click(); };
+      document.getElementById('input-ref-tsv').onchange = async function(e) {
+        var f = e.target.files[0]; if (!f) return;
+        state.referenceRows = parseReferenceTsv(await f.text());
+        document.getElementById('ref-count').textContent = String(state.referenceRows.length);
+        showBanner('Loaded ' + state.referenceRows.length + ' verified reference row(s).', 'ok');
+        e.target.value = '';
+      };
+      document.getElementById('btn-load-index-drive').onclick = async function() {
+        if (!state.accessToken) { showBanner('Sign in to Google Drive first.', 'warn'); return; }
+        try {
+          await ensureDriveStructure();
+          if (state.fileIds.index) {
+            var text = await (await driveFetch('https://www.googleapis.com/drive/v3/files/' + encodeURIComponent(state.fileIds.index) + '?alt=media')).text();
+            state.indexRecords = parseIndexTsv(text).records;
+            renderRecentScans();
+            showBanner('Synced ' + state.indexRecords.length + ' index record(s) from Drive.', 'ok');
+          } else showBanner('No comic_index.txt found yet.', 'warn');
+        } catch (err) { showBanner('Index sync failed: ' + err.message, 'err'); }
+      };
+      document.getElementById('btn-export-recovery').onclick = async function() {
+        var safe = (await listPendingScans()).map(function(p) { var c = Object.assign({}, p); delete c.blob; return c; });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([JSON.stringify(safe, null, 2)], { type: 'application/json' }));
+        a.download = 'comicscan_pending_' + new Date().toISOString().slice(0, 10) + '.json';
+        a.click();
+      };
+    }
+
+    (async function init() {
+      document.getElementById('cfg-client-id').textContent = COMICSCAN_CONFIG.oauthClientId;
+      document.getElementById('cfg-root-id').textContent = COMICSCAN_CONFIG.driveRootFolderId;
+      document.getElementById('cfg-origin').textContent = COMICSCAN_CONFIG.oauthAuthorisedOrigin;
+      document.getElementById('cfg-current-origin').textContent = window.location.origin;
+      document.getElementById('ref-count').textContent = String(state.referenceRows.length);
+      wireEvents();
+      var rerunBtn = document.getElementById('btn-rerun-ocr');
+      if (rerunBtn) rerunBtn.onclick = function() { if (state.currentScan && state.currentScan._coverCanvas) runOcrOnCroppedHeader(state.currentScan._coverCanvas, state.currentScan); };
+      updateConnectionPill();
+      state.db = await openRecoveryDb();
+      await refreshRecoveryIndicator();
+    })();
+  </script>
+</body>
+</html>
