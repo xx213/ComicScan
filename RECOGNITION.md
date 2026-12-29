@@ -1,0 +1,6 @@
+# ComicScan recognition prototype
+Upload these files at the repository root on a feature branch. Existing index.html is intentionally untouched. Open recognition-demo.html on a static server (python3 -m http.server 8000) or GitHub Pages after deployment. No dependencies or backend. Run npm test with Node 22.
+
+The browser client sends the image to a module Web Worker; the worker samples grayscale regions and uses normalized correlation against 11 provisional masthead templates. No issue labels or filenames are used at runtime. Threshold 0.65 and search offsets are experimental, not calibrated. Input must be upright and tightly cropped; no perspective correction yet. Templates are derived from the same sample set, so exact-template tests do not establish generalization. Ground truth is provisional. No automated issue/date recognition, catalogue validation, Dandy support or production integration yet.
+
+Integration: import {analyse} from './src/recognition/client.js' in a module script; await analyse(file) with the cropped image Blob; map title and evidence into the existing review flow, leaving issue/date manual. Preserve original image bytes and Drive workflow. Do not remove existing OCR until replacement is validated. Single-file bundling and full UI regression testing remain future work. The demo is separate so the live application is unaffected.
